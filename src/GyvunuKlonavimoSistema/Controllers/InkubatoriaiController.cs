@@ -1,3 +1,4 @@
+// Sistemos architektūra: Valdikliai 5. Inkubatorių valdiklis
 using System.Text.Json;
 using GyvunuKlonavimoSistema.Data;
 using GyvunuKlonavimoSistema.Infrastructure;

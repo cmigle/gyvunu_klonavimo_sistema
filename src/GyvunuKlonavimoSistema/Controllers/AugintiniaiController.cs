@@ -1,3 +1,4 @@
+// Sistemos architektūra: Valdikliai 1. Augintinio valdiklis
 using GyvunuKlonavimoSistema.Data;
 using GyvunuKlonavimoSistema.Infrastructure;
 using GyvunuKlonavimoSistema.Models;
