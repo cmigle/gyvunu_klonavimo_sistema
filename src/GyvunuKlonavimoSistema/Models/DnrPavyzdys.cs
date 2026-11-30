@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 3. DNR pavyzdys
 namespace GyvunuKlonavimoSistema.Models;
 
 public class DnrPavyzdys

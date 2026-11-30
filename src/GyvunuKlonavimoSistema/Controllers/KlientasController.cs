@@ -1,3 +1,4 @@
+// Sistemos architektūra: Valdikliai 8. Registracijos valdiklis (kartu atsijungimas ir kliento profilis)
 using System.Security.Claims;
 using GyvunuKlonavimoSistema.Data;
 using GyvunuKlonavimoSistema.Infrastructure;

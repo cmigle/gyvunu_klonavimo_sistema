@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 12. GyvunoTipas
 namespace GyvunuKlonavimoSistema.Models;
 
 // «enumeration» GyvunoTipas; DB saugoma ENUM tipu tais pačiais pavadinimais

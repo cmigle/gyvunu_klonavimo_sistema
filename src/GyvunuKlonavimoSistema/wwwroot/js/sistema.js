@@ -1,3 +1,4 @@
+// Sistemos architektūra: Langai / Kliento posistemis 10. Ištrynimo patvirtinimo langas (funkcija klausti)
 // Gyvūnų klonavimo sistema – nedideli naudotojo sąsajos patogumai.
 // Visa logika vykdoma serveryje; be JavaScript formos veikia, tik be patvirtinimo lango.
 

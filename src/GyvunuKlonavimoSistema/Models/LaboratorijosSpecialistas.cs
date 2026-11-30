@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 9. Laboratorijos specialistas
 namespace GyvunuKlonavimoSistema.Models;
 
 // Paveldėjimas Darbuotojas ← Laboratorijos specialistas (atskira lentelė, bendras pirminis raktas)

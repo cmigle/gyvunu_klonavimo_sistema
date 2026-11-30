@@ -1,3 +1,4 @@
+// Sistemos architektūra: Valdikliai 7. Prisijungimo valdiklis
 using System.Security.Claims;
 using GyvunuKlonavimoSistema.Data;
 using GyvunuKlonavimoSistema.Infrastructure;

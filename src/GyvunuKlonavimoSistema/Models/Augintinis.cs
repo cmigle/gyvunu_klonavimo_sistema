@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 1. Augintinis
 namespace GyvunuKlonavimoSistema.Models;
 
 public class Augintinis

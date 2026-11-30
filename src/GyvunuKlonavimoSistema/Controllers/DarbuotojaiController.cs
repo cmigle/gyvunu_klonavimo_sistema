@@ -1,3 +1,4 @@
+// Sistemos architektūra: Valdikliai 2. Darbuotojo valdiklis
 using GyvunuKlonavimoSistema.Data;
 using GyvunuKlonavimoSistema.Infrastructure;
 using GyvunuKlonavimoSistema.Models;

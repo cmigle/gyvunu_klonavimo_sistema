@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 11. Užsakymas
 namespace GyvunuKlonavimoSistema.Models;
 
 public class Uzsakymas

@@ -1,3 +1,4 @@
+// Sistemos architektūra: Valdikliai 6. Istorijos patikrinimo valdiklis
 using System.Text.Json;
 using GyvunuKlonavimoSistema.Data;
 using GyvunuKlonavimoSistema.Infrastructure;

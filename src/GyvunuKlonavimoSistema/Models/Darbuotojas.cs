@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 2. Darbuotojas
 namespace GyvunuKlonavimoSistema.Models;
 
 // Darbuotojas be specialisto įrašo – administratorius

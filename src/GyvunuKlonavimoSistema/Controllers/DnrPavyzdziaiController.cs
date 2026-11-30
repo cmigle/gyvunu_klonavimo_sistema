@@ -1,3 +1,4 @@
+// Sistemos architektūra: Valdikliai 3. DNR pavyzdžių valdiklis
 using GyvunuKlonavimoSistema.Data;
 using GyvunuKlonavimoSistema.Infrastructure;
 using GyvunuKlonavimoSistema.Models;
