@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 10. Pranešimas
 namespace GyvunuKlonavimoSistema.Models;
 
 public class Pranesimas

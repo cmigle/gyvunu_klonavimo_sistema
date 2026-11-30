@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 5. Inkubatoriaus matavimas
 namespace GyvunuKlonavimoSistema.Models;
 
 public class InkubatoriausMatavimas

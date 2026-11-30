@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 8. Klonavimas
 namespace GyvunuKlonavimoSistema.Models;
 
 public class Klonavimas

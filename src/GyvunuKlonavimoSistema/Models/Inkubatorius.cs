@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 6. Inkubatorius
 namespace GyvunuKlonavimoSistema.Models;
 
 public class Inkubatorius

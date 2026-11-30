@@ -1,3 +1,4 @@
+// Sistemos architektūra: Modeliai 7. Klientas
 namespace GyvunuKlonavimoSistema.Models;
 
 public class Klientas

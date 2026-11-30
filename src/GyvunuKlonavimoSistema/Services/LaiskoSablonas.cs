@@ -1,3 +1,4 @@
+// Sistemos architektūra: Langai / Kliento posistemis 14. Laiško šablonas
 using GyvunuKlonavimoSistema.Infrastructure;
 using GyvunuKlonavimoSistema.Models;
 
