@@ -4,7 +4,7 @@ namespace GyvunuKlonavimoSistema.Models;
 public class Uzsakymas
 {
     public int Id { get; set; }
-    public decimal Kaina { get; set; }
+    public double Kaina { get; set; }
     public DateOnly SukurimoData { get; set; }
     public bool Busena { get; set; }
     public DateOnly? PatvirtinimoData { get; set; }

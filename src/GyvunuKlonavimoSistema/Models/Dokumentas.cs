@@ -9,6 +9,7 @@ public class Dokumentas
     public DateOnly IkelimoData { get; set; }
     public string FailoFormatas { get; set; } = "";
     public DateOnly GaliojimoData { get; set; }
+    public string Pavadinimas { get; set; } = "";
 
     public int AugintinisId { get; set; }
     public Augintinis Augintinis { get; set; } = null!;

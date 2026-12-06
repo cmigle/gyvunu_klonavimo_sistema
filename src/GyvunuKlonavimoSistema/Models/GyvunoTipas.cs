@@ -1,14 +1,14 @@
 // Sistemos architektūra: Modeliai 12. GyvunoTipas
 namespace GyvunuKlonavimoSistema.Models;
 
-// «enumeration» GyvunoTipas; DB saugoma ENUM tipu tais pačiais pavadinimais
+// «enumeration» GyvunoTipas; DB – lentelė gyvuno_tipai, reikšmė – jos id
 public enum GyvunoTipas
 {
-    Šuo,
-    Katė,
-    Triušis,
-    Žirgas,
-    Avis,
-    Kiaulė,
-    Papūga
+    Šuo = 1,
+    Katė = 2,
+    Triušis = 3,
+    Žirgas = 4,
+    Avis = 5,
+    Kiaulė = 6,
+    Papūga = 7
 }

@@ -11,7 +11,7 @@ public class Klientas
     public long AsmensKodas { get; set; }
     public string Slaptazodis { get; set; } = "";
     public string IstorijosBusena { get; set; } = IstorijosBusenos.Nepatikrintas;
-    public DateTime? PatikrinimoData { get; set; }
+    public DateOnly? PatikrinimoData { get; set; }
 
     public List<Augintinis> Augintiniai { get; set; } = [];
 

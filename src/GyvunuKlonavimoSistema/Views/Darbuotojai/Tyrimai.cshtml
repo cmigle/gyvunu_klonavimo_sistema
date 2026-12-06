@@ -40,7 +40,7 @@
                         <td>@k.Uzsakymas.Numeris</td>
                         <td>@Formatai.Data(k.PradziosData)</td>
                         <td>@Formatai.Data(k.PabaigosData)</td>
-                        <td>@(k.Rezultatas ?? Formatai.Bruksnys)</td>
+                        <td>@k.Rezultatas</td>
                         <td>@Html.Zyma(k.BusenosPavadinimas)</td>
                         <td class="veiksmai"><a asp-action="Tyrimas" asp-route-id="@k.Id">Peržiūrėti</a></td>
                     </tr>

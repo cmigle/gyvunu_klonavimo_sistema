@@ -11,7 +11,7 @@ public record InkubavimoSalygos(double Temperatura, double Co2, double O2, doubl
 public static class KlonavimoNormos
 {
     // Klonavimo kaina pagal gyvūno tipą, €
-    public static readonly IReadOnlyDictionary<GyvunoTipas, decimal> Kainos = new Dictionary<GyvunoTipas, decimal>
+    public static readonly IReadOnlyDictionary<GyvunoTipas, double> Kainos = new Dictionary<GyvunoTipas, double>
     {
         [GyvunoTipas.Šuo] = 50000, [GyvunoTipas.Katė] = 40000, [GyvunoTipas.Triušis] = 15000,
         [GyvunoTipas.Žirgas] = 85000, [GyvunoTipas.Avis] = 20000, [GyvunoTipas.Kiaulė] = 25000,
