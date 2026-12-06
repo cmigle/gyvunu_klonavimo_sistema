@@ -24,7 +24,7 @@ public class DokumentoPerziurosModelis
 public class DokumentoForma
 {
     [Display(Name = "Pavadinimas"), Required, StringLength(255)]
-    public string FailoPavadinimas { get; set; } = "";
+    public string Pavadinimas { get; set; } = "";
 
     [Display(Name = "Dokumento tipas"), Required]
     public string DokumentoTipas { get; set; } = "";

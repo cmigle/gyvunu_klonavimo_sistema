@@ -68,7 +68,8 @@ public class DokumentaiController(KlonavimoDbContext db, DokumentuSaugykla saugy
         var d = new Dokumentas
         {
             AugintinisId = a.Id,
-            FailoPavadinimas = forma.FailoPavadinimas.Trim(),
+            Pavadinimas = forma.Pavadinimas.Trim(),
+            FailoPavadinimas = Path.GetFileName(forma.Failas!.FileName),
             DokumentoTipas = forma.DokumentoTipas,
             GaliojimoData = forma.GaliojimoData!.Value,
             IkelimoData = Siandien,
@@ -107,7 +108,7 @@ public class DokumentaiController(KlonavimoDbContext db, DokumentuSaugykla saugy
         ViewData["Dokumentas"] = d;
         return View(new DokumentoRedagavimoForma
         {
-            FailoPavadinimas = d.FailoPavadinimas, DokumentoTipas = d.DokumentoTipas, GaliojimoData = d.GaliojimoData
+            Pavadinimas = d.Pavadinimas, DokumentoTipas = d.DokumentoTipas, GaliojimoData = d.GaliojimoData
         });
     }
 
@@ -124,11 +125,12 @@ public class DokumentaiController(KlonavimoDbContext db, DokumentuSaugykla saugy
             return View(forma);
         }
 
-        d.FailoPavadinimas = forma.FailoPavadinimas.Trim();
+        d.Pavadinimas = forma.Pavadinimas.Trim();
         d.DokumentoTipas = forma.DokumentoTipas;
         d.GaliojimoData = forma.GaliojimoData!.Value;
         if (forma.Failas is not null)
         {
+            d.FailoPavadinimas = Path.GetFileName(forma.Failas.FileName);
             d.FailoFormatas = formatas!;
             d.IkelimoData = Siandien;
             await saugykla.IssaugotiAsync(d, forma.Failas);

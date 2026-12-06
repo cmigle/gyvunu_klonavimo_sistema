@@ -4,7 +4,7 @@
     var d = (Dokumentas)ViewData["Dokumentas"]!;
     ViewData["Title"] = "Dokumento redagavimo langas";
     ViewData["Posisteme"] = Posisteme.KlientaiIrAugintiniai;
-    ViewData["Aprasas"] = $"Redaguojamas dokumentas „{d.FailoPavadinimas}“.";
+    ViewData["Aprasas"] = $"Redaguojamas dokumentas „{d.Pavadinimas}“.";
     ViewData["Kelias"] = new[]
     {
         new KelioDalis("Mano augintiniai", "/augintiniai"),
