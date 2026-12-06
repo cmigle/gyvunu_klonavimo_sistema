@@ -43,11 +43,15 @@
                 <p class="pagalba">Sukurto darbuotojo rolės pakeisti negalima.</p>
             }
         </div>
-        <div laukas-for="Slaptazodis">
-            <label asp-for="Slaptazodis">@(kuriama ? "Pradinis slaptažodis" : "Naujas slaptažodis")</label>
-            <input asp-for="Slaptazodis" autocomplete="new-password">
-            <p class="pagalba">@(kuriama ? "Ne mažiau kaip 8 simboliai; juo darbuotojas prisijungs prie sistemos." : "Palikite tuščią, jei slaptažodžio keisti nereikia.")</p>
-        </div>
+        @if (kuriama)
+        {
+            @* Slaptažodis {readOnly}: nustatomas tik kuriant darbuotoją *@
+            <div laukas-for="Slaptazodis">
+                <label asp-for="Slaptazodis"></label>
+                <input asp-for="Slaptazodis" autocomplete="new-password">
+                <p class="pagalba">Ne mažiau kaip 8 simboliai; juo darbuotojas prisijungs prie sistemos.</p>
+            </div>
+        }
     </div>
     <fieldset id="specialisto-laukai" hidden="@(!Model.Specialistas)">
         <legend>Laboratorijos specialisto duomenys</legend>
