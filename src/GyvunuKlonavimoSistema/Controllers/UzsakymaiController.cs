@@ -75,12 +75,7 @@ public class UzsakymaiController(KlonavimoDbContext db, UzsakymoPatvirtinimas pa
         };
         db.Uzsakymai.Add(uzsakymas);
         await db.SaveChangesAsync();
-
-        // Jei augintinio DNR pavyzdys jau tinkamas klonuoti, užsakymas patvirtinamas iš karto
-        var patvirtintas = await patvirtinimas.PatvirtintiJeiTinkaAsync(augintinis.Id);
-        Sekme(patvirtintas is null
-            ? $"Užsakymas {uzsakymas.Numeris} sukurtas. Būsena: „Nepatvirtintas“."
-            : $"Užsakymas {uzsakymas.Numeris} sukurtas ir automatiškai patvirtintas, nes augintinio DNR pavyzdys tinkamas klonuoti. {LaiskoBusena(patvirtintas)}");
+        Sekme($"Užsakymas {uzsakymas.Numeris} sukurtas. Būsena: „Nepatvirtintas“.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -95,26 +90,57 @@ public class UzsakymaiController(KlonavimoDbContext db, UzsakymoPatvirtinimas pa
     }
 
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = Roles.Klientas)]
-    public async Task<IActionResult> Redaguoti(int id, UzsakymoForma forma)
+    public async Task<IActionResult> Redaguoti(int id, UzsakymoForma forma, string? veiksmas)
     {
         var uzsakymas = await Pasiekiami().FirstOrDefaultAsync(u => u.Id == id);
         if (uzsakymas is null) return Nera("Užsakymas nerastas.", "/uzsakymai", "Grįžti į sąrašą");
         if (uzsakymas.Busena) return NegalimaRedaguoti(uzsakymas);
 
-        // Patikrinami pakeisti duomenys; klaidingi laukai nurodomi redagavimo formoje
         await RedagavimoForma(uzsakymas, forma);
+        if (veiksmas == "grizti")
+        {
+            ModelState.Clear();
+            return View(forma);
+        }
+
+        // Patikrinami pakeisti duomenys; klaidingi laukai nurodomi redagavimo formoje
         var augintinis = forma.Augintiniai.FirstOrDefault(a => a.Id == forma.AugintinisId);
         if (ModelState.IsValid && augintinis is null) ModelState.AddModelError(nameof(forma.AugintinisId), "");
         if (!ModelState.IsValid) return View(forma);
 
+        // Pirmiausia pateikiama pakeistų duomenų peržiūra
+        if (veiksmas != "pateikti")
+        {
+            forma.Perziura = augintinis;
+            return View(forma);
+        }
+
         uzsakymas.AugintinisId = augintinis!.Id;
         uzsakymas.Kaina = KlonavimoNormos.Kainos[augintinis.Tipas];
         await db.SaveChangesAsync();
-        var patvirtintas = await patvirtinimas.PatvirtintiJeiTinkaAsync(augintinis.Id);
-        Sekme(patvirtintas is null
-            ? $"Užsakymas {uzsakymas.Numeris} sėkmingai atnaujintas."
-            : $"Užsakymas {uzsakymas.Numeris} atnaujintas ir automatiškai patvirtintas, nes augintinio DNR pavyzdys tinkamas klonuoti. {LaiskoBusena(patvirtintas)}");
+        Sekme($"Užsakymas {uzsakymas.Numeris} sėkmingai atnaujintas.");
         return RedirectToAction(nameof(Index));
+    }
+
+    // 2.15 pav. PA „Patvirtinti užsakymą“: klientas pasirenka užsakymą ir jį patvirtina
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = Roles.Klientas)]
+    public async Task<IActionResult> Patvirtinti(int id)
+    {
+        var uzsakymas = await Pasiekiami().Include(u => u.Pranesimas).FirstOrDefaultAsync(u => u.Id == id);
+        if (uzsakymas is null) return Nera("Užsakymas nerastas.", "/uzsakymai", "Grįžti į sąrašą");
+
+        switch (await patvirtinimas.PatvirtintiAsync(uzsakymas))
+        {
+            case PatvirtinimoRezultatas.JauPatvirtintas:
+                Info($"Užsakymas {uzsakymas.Numeris} jau patvirtintas.");
+                return RedirectToAction(nameof(Index));
+            case PatvirtinimoRezultatas.NegalimaPatvirtinti:
+                Klaida($"Užsakymo {uzsakymas.Numeris} patvirtinti negalima: augintinio DNR pavyzdys dar neįvestas arba netinkamas klonuoti.");
+                return RedirectToAction(nameof(Index));
+            default:
+                Sekme($"Užsakymas {uzsakymas.Numeris} patvirtintas. {LaiskoBusena(uzsakymas)}");
+                return RedirectToAction(nameof(Perziura), new { id });
+        }
     }
     // 2.14 pav. PA „Ištrinti užsakymą“: ištrinti galima tik nepatvirtintą užsakymą
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = Roles.Klientas)]

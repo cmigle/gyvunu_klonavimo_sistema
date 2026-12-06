@@ -6,21 +6,22 @@ namespace GyvunuKlonavimoSistema.Services;
 
 public record Laiskas(string Gavejas, string Tema, string Tekstas);
 
-// «boundary» Laiško šablonas (3.1.17 pav.): pranešimas apie užsakymo patvirtinimą
+// «boundary» Laiško šablonas (3.1.17 pav.): pranešimas apie užsakymo patvirtinimą.
+// Tekstas saugomas pranešimų lentelėje (tekstas varchar(255)), todėl laiškas trumpas
 public static class LaiskoSablonas
 {
-    public static Laiskas UzsakymoPatvirtinimas(Uzsakymas uzsakymas, Augintinis augintinis, Klientas klientas, DnrPavyzdys? pavyzdys) => new(
-        klientas.ElPastas,
-        $"Užsakymas {uzsakymas.Numeris} patvirtintas",
-        string.Join("\n",
+    public const int MaksIlgis = 255;
+
+    public static Laiskas UzsakymoPatvirtinimas(Uzsakymas uzsakymas, Augintinis augintinis, Klientas klientas, DnrPavyzdys pavyzdys)
+    {
+        var tekstas = string.Join("\n",
             $"Gerb. {klientas.VardasPavarde},",
             "",
-            $"Jūsų klonavimo užsakymas {uzsakymas.Numeris} augintiniui „{augintinis.Vardas}“ ({augintinis.Tipas.ToString().ToLowerInvariant()}) patvirtintas {Formatai.Data(uzsakymas.PatvirtinimoData)}.",
-            $"DNR pavyzdys {(pavyzdys is null ? "" : pavyzdys.Kodas + " ")}įvertintas kaip tinkamas klonuoti.",
-            $"Užsakymo kaina: {Formatai.Pinigai(uzsakymas.Kaina)}.",
+            $"užsakymas {uzsakymas.Numeris} augintiniui „{augintinis.Vardas}“ ({augintinis.Tipas.ToString().ToLowerInvariant()}) patvirtintas {Formatai.Data(uzsakymas.PatvirtinimoData)}.",
+            $"DNR pavyzdys {pavyzdys.Kodas} tinkamas klonuoti. Kaina: {Formatai.Pinigai(uzsakymas.Kaina)}.",
             "",
-            "Apie tolesnius klonavimo etapus informuosime atskiru laišku.",
-            "",
-            "Pagarbiai",
-            "Gyvūnų klonavimo sistema"));
+            "Gyvūnų klonavimo sistema");
+        return new(klientas.ElPastas, $"Užsakymas {uzsakymas.Numeris} patvirtintas",
+            tekstas.Length <= MaksIlgis ? tekstas : tekstas[..MaksIlgis]);
+    }
 }

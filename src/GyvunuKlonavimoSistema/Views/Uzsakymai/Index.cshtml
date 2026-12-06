@@ -53,6 +53,10 @@
                             <a href="/uzsakymai/perziura/@u.Id">Peržiūrėti</a> |
                             @if (klientas)
                             {
+                                @* 2.15 pav. PA „Patvirtinti užsakymą“ *@
+                                <form method="post" asp-action="Patvirtinti" asp-route-id="@u.Id" style="display: inline">
+                                    <button type="submit" class="nuoroda">Patvirtinti</button>
+                                </form> <text>|</text>
                                 <a href="/uzsakymai/redaguoti/@u.Id">Redaguoti</a> <text>|</text>
                                 @* Patvirtintam užsakymui patvirtinimo langas nerodomas – sistema iš karto praneša, kad ištrinti negalima *@
                                 <form method="post" asp-action="Istrinti" asp-route-id="@u.Id" style="display: inline"

@@ -61,7 +61,7 @@
                 }
                 else
                 {
-                    @Html.Zyma(pavyzdys.Tinkamumas ?? Tinkamumai.Neivertintas)
+                    @Html.Zyma(DnrTinkamumoAnalize.Statusas(pavyzdys))
                 }
             </dd>
         </dl>
@@ -96,7 +96,7 @@
                     <a href="/inkubatoriai/parametrai/@kl.Inkubatorius.Id">@kl.Inkubatorius.Modelis</a>
                 }
             </dd>
-            <dt>Rezultatas</dt><dd>@(kl?.Rezultatas ?? Formatai.Bruksnys)</dd>
+            <dt>Rezultatas</dt><dd>@(kl is null ? Formatai.Bruksnys : kl.Rezultatas)</dd>
         </dl>
     </div>
 </div>
@@ -109,7 +109,7 @@
         <div class="laiskas">
             <div class="laisko-antraste">
                 <span><b>Kam:</b> @a.Klientas.ElPastas</span>
-                <span><b>Išsiųsta:</b> @Formatai.DataLaikas(pranesimas.SiuntimoData)</span>
+                <span><b>Išsiųsta:</b> @Formatai.Data(pranesimas.SiuntimoData)</span>
             </div>
             <pre>@pranesimas.Tekstas</pre>
         </div>
