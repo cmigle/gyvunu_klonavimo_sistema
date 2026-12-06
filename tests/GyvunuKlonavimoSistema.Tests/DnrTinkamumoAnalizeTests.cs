@@ -5,7 +5,7 @@ namespace GyvunuKlonavimoSistema.Tests;
 
 public class DnrTinkamumoAnalizeTests
 {
-    private static DnrPavyzdys Pavyzdys(double? koncentracija, double? turis, double? tarsa, double? din, double? gyvybingumas, double temperatura = -80) => new()
+    private static DnrPavyzdys Pavyzdys(double koncentracija, double turis, double tarsa, double din, double gyvybingumas, double temperatura = -80) => new()
     {
         SaugojimoTemperatura = temperatura, DnrKoncentracija = koncentracija, TirpaloTuris = turis,
         BaltymuTarsa = tarsa, DinVerte = din, LasteliuGyvybingumas = gyvybingumas
@@ -16,7 +16,7 @@ public class DnrTinkamumoAnalizeTests
     {
         var rezultatas = DnrTinkamumoAnalize.Analizuoti(Pavyzdys(71.8, 0.12, 1.85, 7.2, 82.5));
 
-        Assert.True(rezultatas.GalimaNustatyti);
+        Assert.True(rezultatas.Tinkamas);
         Assert.Empty(rezultatas.Neatitikimai);
         Assert.Equal(Tinkamumai.Tinkamas, rezultatas.Statusas);
     }
@@ -54,12 +54,11 @@ public class DnrTinkamumoAnalizeTests
     }
 
     [Fact]
-    public void Neivedus_rezultatu_tinkamumo_nustatyti_negalima()
+    public void Patikrinami_visi_sesi_parametrai()
     {
-        var rezultatas = DnrTinkamumoAnalize.Analizuoti(Pavyzdys(100, null, 1.9, null, 90));
+        var rezultatas = DnrTinkamumoAnalize.Analizuoti(Pavyzdys(100, 0.2, 1.9, 8, 90));
 
-        Assert.False(rezultatas.GalimaNustatyti);
-        Assert.Null(rezultatas.Statusas);
-        Assert.Equal(["Tirpalo tūris", "DIN vertė"], rezultatas.Truksta);
+        Assert.Equal(6, rezultatas.Patikrinimai.Count);
+        Assert.Equal(Tinkamumai.Tinkamas, DnrTinkamumoAnalize.Statusas(Pavyzdys(100, 0.2, 1.9, 8, 90)));
     }
 }
