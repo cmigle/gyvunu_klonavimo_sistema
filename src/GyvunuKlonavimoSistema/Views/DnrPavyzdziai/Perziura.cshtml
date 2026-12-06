@@ -1,6 +1,5 @@
 @* Sistemos architektūra: Langai / Laboratorijos posistemis 2. DNR pavyzdžio peržiūros langas *@
 @model DnrPavyzdys
-@using GyvunuKlonavimoSistema.Services
 @{
     ViewData["Title"] = "DNR pavyzdžio peržiūros langas";
     ViewData["Posisteme"] = Posisteme.DnrPavyzdziai;
@@ -9,13 +8,14 @@
     var u = a.Uzsakymas;
     var kl = Model.Klonavimas;
     var normos = DnrTinkamumoAnalize.Normos;
+    var statusas = DnrTinkamumoAnalize.Statusas(Model);
     // Tinkamas pavyzdys su patvirtintu užsakymu, kuriam dar nepradėtas klonavimas
-    var laukiaPriskyrimo = Model.Tinkamumas == Tinkamumai.Tinkamas && u?.Busena == true && kl is null;
+    var laukiaPriskyrimo = statusas == Tinkamumai.Tinkamas && u?.Busena == true && kl is null;
 }
 
 <div class="du-stulpeliai">
     <div class="kortele">
-        <div class="korteles-virsus"><h2>@Model.Kodas</h2>@Html.Zyma(Model.Tinkamumas ?? Tinkamumai.Neivertintas)</div>
+        <div class="korteles-virsus"><h2>@Model.Kodas</h2>@Html.Zyma(statusas)</div>
         <dl class="duomenys">
             <dt>Pavyzdžio ID</dt><dd>@Model.Kodas</dd>
             <dt>Augintinis</dt><dd>@a.Pavadinimas</dd>
@@ -31,7 +31,7 @@
             {
                 <dt>@n.Pavadinimas</dt><dd>@Formatai.SuVienetais(n.Reiksme(Model), n.Vienetai)</dd>
             }
-            <dt>Tinkamumas</dt><dd>@(Model.Tinkamumas is null ? Tinkamumai.Neivertintas : $"{Model.Tinkamumas} ({Formatai.Data(Model.TinkamumoData)})")</dd>
+            <dt>Tinkamumas</dt><dd>@statusas</dd>
         </dl>
     </div>
 </div>
@@ -77,10 +77,9 @@
 
 <div class="mygtukai">
     <a class="mygtukas" href="/dnrpavyzdziai/redaguoti/@Model.Id">Redaguoti</a>
-    @if (Model.Tinkamumas is not null)
-    {
-        <a class="mygtukas" href="/dnrpavyzdziai/ataskaita/@Model.Id">Tinkamumo ataskaita</a>
-    }
+    <form method="post" asp-action="NustatytiTinkamuma" asp-route-id="@Model.Id">
+        <button type="submit" class="mygtukas">Nustatyti tinkamumą</button>
+    </form>
     <form method="post" asp-action="Istrinti" asp-route-id="@Model.Id"
           data-patvirtinimas="Ar tikrai norite ištrinti DNR pavyzdį @Model.Kodas? Šio veiksmo atšaukti negalima.">
         <button type="submit" class="mygtukas pavojingas">Ištrinti</button>

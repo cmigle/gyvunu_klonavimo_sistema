@@ -20,7 +20,7 @@ public class AugintiniaiController(KlonavimoDbContext db, DokumentuSaugykla saug
     {
         var augintiniai = await Mano.Include(a => a.Dokumentai).Include(a => a.Uzsakymas).Include(a => a.DnrPavyzdys)
             .OrderBy(a => a.Id).ToListAsync();
-        // Kliento augintinių informacijos suvestinė
+        // Sąrašo rodikliai
         return View(new AugintiniuSarasoModelis
         {
             Augintiniai = augintiniai,
@@ -29,7 +29,7 @@ public class AugintiniaiController(KlonavimoDbContext db, DokumentuSaugykla saug
                 new("Augintiniai", augintiniai.Count),
                 new("Dokumentai", augintiniai.Sum(a => a.Dokumentai.Count)),
                 new("Su užsakymu", augintiniai.Count(a => a.Uzsakymas is not null)),
-                new("Tinkami DNR pavyzdžiai", augintiniai.Count(a => a.DnrPavyzdys?.Tinkamumas == Tinkamumai.Tinkamas))
+                new("Su DNR pavyzdžiu", augintiniai.Count(a => a.DnrPavyzdys is not null))
             ]
         });
     }

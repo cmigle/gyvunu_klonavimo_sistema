@@ -86,7 +86,7 @@ else
                             <td><a class="pagrindinis" href="/dnrpavyzdziai/perziura/@d.Id">@d.Kodas</a></td>
                             <td>@d.Augintinis.Pavadinimas</td>
                             <td>@Formatai.Data(d.PaemimoData)</td>
-                            <td>@Html.Zyma(d.Tinkamumas ?? Tinkamumai.Neivertintas)</td>
+                            <td>@Html.Zyma(DnrTinkamumoAnalize.Statusas(d))</td>
                             <td class="veiksmai"><a href="/dnrpavyzdziai/perziura/@d.Id">Peržiūrėti</a></td>
                         </tr>
                     }

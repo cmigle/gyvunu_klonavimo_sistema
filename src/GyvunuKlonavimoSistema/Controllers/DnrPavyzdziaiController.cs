@@ -12,7 +12,7 @@ namespace GyvunuKlonavimoSistema.Controllers;
 
 // «control» DNR pavyzdžių valdiklis: nuskaito, kuria, keičia ir šalina esybę „DNR pavyzdys“
 [Authorize(Roles = Roles.Specialistas)]
-public class DnrPavyzdziaiController(KlonavimoDbContext db, UzsakymoPatvirtinimas patvirtinimas, TimeProvider laikas) : ValdiklisBase
+public class DnrPavyzdziaiController(KlonavimoDbContext db, TimeProvider laikas) : ValdiklisBase
 {
     private DateOnly Siandien => DateOnly.FromDateTime(laikas.GetLocalNow().DateTime);
 
@@ -48,6 +48,7 @@ public class DnrPavyzdziaiController(KlonavimoDbContext db, UzsakymoPatvirtinima
             PaemimoData = forma.PaemimoData!.Value,
             SaugojimoTemperatura = forma.SaugojimoTemperatura!.Value
         };
+        IvestiRezultatus(pavyzdys, forma);
         db.DnrPavyzdziai.Add(pavyzdys);
         await db.SaveChangesAsync();
         Sekme($"DNR pavyzdys {pavyzdys.Kodas} sukurtas.");
@@ -65,7 +66,7 @@ public class DnrPavyzdziaiController(KlonavimoDbContext db, UzsakymoPatvirtinima
         return pavyzdys is null ? NeraPavyzdzio() : View(pavyzdys);
     }
 
-    // 2.19 pav. PA „Redaguoti DNR pavyzdį“ (čia įvedami ir analizės rezultatai)
+    // 2.19 pav. PA „Redaguoti DNR pavyzdį“ (keičiami ir analizės rezultatai)
     [HttpGet]
     public async Task<IActionResult> Redaguoti(int id)
     {
@@ -99,28 +100,12 @@ public class DnrPavyzdziaiController(KlonavimoDbContext db, UzsakymoPatvirtinima
         Tikrinti(forma);
         if (!ModelState.IsValid) return View(forma);
 
-        // Pakeitus saugojimo temperatūrą ar rezultatus, tinkamumą reikia nustatyti iš naujo
-        var pasikeite = pavyzdys.SaugojimoTemperatura != forma.SaugojimoTemperatura
-            || pavyzdys.DnrKoncentracija != forma.DnrKoncentracija || pavyzdys.TirpaloTuris != forma.TirpaloTuris
-            || pavyzdys.BaltymuTarsa != forma.BaltymuTarsa || pavyzdys.DinVerte != forma.DinVerte
-            || pavyzdys.LasteliuGyvybingumas != forma.LasteliuGyvybingumas;
-        var buvoIvertintas = pavyzdys.Tinkamumas is not null;
-
         pavyzdys.AugintinisId = forma.AugintinisId!.Value;
         pavyzdys.PaemimoData = forma.PaemimoData!.Value;
         pavyzdys.SaugojimoTemperatura = forma.SaugojimoTemperatura!.Value;
-        pavyzdys.DnrKoncentracija = forma.DnrKoncentracija;
-        pavyzdys.TirpaloTuris = forma.TirpaloTuris;
-        pavyzdys.BaltymuTarsa = forma.BaltymuTarsa;
-        pavyzdys.DinVerte = forma.DinVerte;
-        pavyzdys.LasteliuGyvybingumas = forma.LasteliuGyvybingumas;
-        if (pasikeite)
-        {
-            pavyzdys.Tinkamumas = null;
-            pavyzdys.TinkamumoData = null;
-        }
+        IvestiRezultatus(pavyzdys, forma);
         await db.SaveChangesAsync();
-        Sekme($"DNR pavyzdžio {pavyzdys.Kodas} duomenys atnaujinti.{(pasikeite && buvoIvertintas ? " Tinkamumą reikia nustatyti iš naujo." : "")}");
+        Sekme($"DNR pavyzdžio {pavyzdys.Kodas} duomenys atnaujinti.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -141,37 +126,18 @@ public class DnrPavyzdziaiController(KlonavimoDbContext db, UzsakymoPatvirtinima
         return RedirectToAction(nameof(Index));
     }
 
-    // 2.20 pav. PA „Nustatyti DNR pavyzdžio tinkamumą“ (inicijuojama iš DNR pavyzdžių puslapio, 3.1.3 pav.)
+    // 2.20 pav. PA „Nustatyti DNR pavyzdžio tinkamumą“ (inicijuojama iš DNR pavyzdžių puslapio, 3.1.3 pav.):
+    // sistema nuskaito rezultatus, palygina su normomis ir pateikia sertifikatą arba atmetimo ataskaitą
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> NustatytiTinkamuma(int id)
     {
         var pavyzdys = await db.DnrPavyzdziai.FindAsync(id);
         if (pavyzdys is null) return NeraPavyzdzio();
         var analize = DnrTinkamumoAnalize.Analizuoti(pavyzdys);
-        if (!analize.GalimaNustatyti)
-        {
-            Klaida($"Pavyzdžio {pavyzdys.Kodas} tinkamumo nustatyti negalima, nes neįvesti analizės rezultatai: {string.Join(", ", analize.Truksta)}.");
-            return RedirectToAction(nameof(Index));
-        }
-
-        pavyzdys.Tinkamumas = analize.Statusas;
-        pavyzdys.TinkamumoData = Siandien;
-        await db.SaveChangesAsync();
-
-        if (analize.Statusas == Tinkamumai.Tinkamas)
-        {
-            // Tinkamas pavyzdys – augintinio užsakymas patvirtinamas ir klientui siunčiamas laiškas (3.1.17 pav.)
-            var uzsakymas = await patvirtinimas.PatvirtintiJeiTinkaAsync(pavyzdys.AugintinisId);
-            var apieUzsakyma = uzsakymas is null ? ""
-                : uzsakymas.Pranesimas?.Busena == true
-                    ? $" Užsakymas {uzsakymas.Numeris} automatiškai patvirtintas, klientui išsiųstas patvirtinimo laiškas."
-                    : $" Užsakymas {uzsakymas.Numeris} automatiškai patvirtintas, bet patvirtinimo laiško išsiųsti nepavyko.";
-            Sekme($"Analizė atlikta: pavyzdys {pavyzdys.Kodas} tinkamas klonuoti. Sugeneruotas sėkmingos analizės sertifikatas.{apieUzsakyma}");
-        }
+        if (analize.Tinkamas)
+            Sekme($"Analizė atlikta: pavyzdys {pavyzdys.Kodas} tinkamas klonuoti. Sugeneruotas sėkmingos analizės sertifikatas.");
         else
-        {
             Klaida($"Analizė atlikta: pavyzdys {pavyzdys.Kodas} netinkamas, neatitikimų: {analize.Neatitikimai.Count}.");
-        }
         return RedirectToAction(nameof(Ataskaita), new { id });
     }
 
@@ -180,10 +146,7 @@ public class DnrPavyzdziaiController(KlonavimoDbContext db, UzsakymoPatvirtinima
     {
         var pavyzdys = await db.DnrPavyzdziai.Include(d => d.Augintinis).FirstOrDefaultAsync(d => d.Id == id);
         if (pavyzdys is null) return NeraPavyzdzio();
-        var ataskaita = new DnrAtaskaita(pavyzdys, DnrTinkamumoAnalize.Analizuoti(pavyzdys));
-        if (pavyzdys.Tinkamumas is null || !ataskaita.Analize.GalimaNustatyti)
-            Info($"Pavyzdžio {pavyzdys.Kodas} tinkamumas dar nenustatytas. Analizę inicijuokite DNR pavyzdžių puslapyje.");
-        return View(ataskaita);
+        return View(new DnrAtaskaita(pavyzdys, DnrTinkamumoAnalize.Analizuoti(pavyzdys), Siandien));
     }
 
     private IActionResult NeraPavyzdzio() => Nera("DNR pavyzdys nerastas.", "/dnrpavyzdziai", "Grįžti į sąrašą");
@@ -200,6 +163,15 @@ public class DnrPavyzdziaiController(KlonavimoDbContext db, UzsakymoPatvirtinima
         forma.AugintinisUzrakintas = pavyzdys.Klonavimas is not null;
         forma.Augintiniai = await AugintiniaiBePavyzdzio(pavyzdys.AugintinisId);
         return forma;
+    }
+
+    private static void IvestiRezultatus(DnrPavyzdys pavyzdys, DnrPavyzdzioForma forma)
+    {
+        pavyzdys.DnrKoncentracija = forma.DnrKoncentracija!.Value;
+        pavyzdys.TirpaloTuris = forma.TirpaloTuris!.Value;
+        pavyzdys.BaltymuTarsa = forma.BaltymuTarsa!.Value;
+        pavyzdys.DinVerte = forma.DinVerte!.Value;
+        pavyzdys.LasteliuGyvybingumas = forma.LasteliuGyvybingumas!.Value;
     }
 
     // Augintinis turi būti iš galimų sąrašo, paėmimo data – ne vėlesnė nei šiandien

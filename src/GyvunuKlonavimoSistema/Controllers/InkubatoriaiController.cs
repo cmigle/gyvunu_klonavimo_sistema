@@ -193,13 +193,15 @@ public class InkubatoriaiController(KlonavimoDbContext db, TimeProvider laikas) 
         db.Klonavimai.Where(k => k.InkubatoriusId == inkubatoriausId && k.Busena);
 
     // Inkubatoriaus laukia tinkami klonuoti pavyzdžiai su patvirtintu užsakymu, kuriems dar nepradėtas klonavimas
-    private IQueryable<DnrPavyzdys> LaukiaInkubatoriaus() => db.DnrPavyzdziai
-        .Where(d => d.Tinkamumas == Tinkamumai.Tinkamas && d.Klonavimas == null
-            && d.Augintinis.Uzsakymas != null && d.Augintinis.Uzsakymas.Busena);
+    private async Task<List<DnrPavyzdys>> LaukiaInkubatoriaus() => (await db.DnrPavyzdziai
+            .Include(d => d.Augintinis)
+            .Where(d => d.Klonavimas == null && d.Augintinis.Uzsakymas != null && d.Augintinis.Uzsakymas.Busena)
+            .OrderBy(d => d.Id).ToListAsync())
+        .Where(d => DnrTinkamumoAnalize.Analizuoti(d).Tinkamas).ToList();
 
     private static string? NegalimaPriskirti(DnrPavyzdys pavyzdys) =>
         pavyzdys.Klonavimas is not null ? $"jau pradėtas klonavimas {pavyzdys.Klonavimas.Numeris}"
-        : pavyzdys.Tinkamumas != Tinkamumai.Tinkamas ? "pavyzdys neįvertintas kaip tinkamas klonuoti"
+        : !DnrTinkamumoAnalize.Analizuoti(pavyzdys).Tinkamas ? "pavyzdys netinkamas klonuoti"
         : pavyzdys.Augintinis.Uzsakymas is not { Busena: true } ? "augintinio užsakymas nepatvirtintas"
         : null;
 
@@ -208,7 +210,7 @@ public class InkubatoriaiController(KlonavimoDbContext db, TimeProvider laikas) 
         var inkubatoriai = await db.Inkubatoriai
             .Include(i => i.Klonavimai.Where(k => k.Busena)).ThenInclude(k => k.Uzsakymas).ThenInclude(u => u.Augintinis)
             .OrderBy(i => i.Id).ToListAsync();
-        var laukia = await LaukiaInkubatoriaus().Include(d => d.Augintinis).OrderBy(d => d.Id).ToListAsync();
+        var laukia = await LaukiaInkubatoriaus();
         return new()
         {
             DnrPavyzdysId = dnrPavyzdysId,
