@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Mail;
 using System.Text;
 
@@ -13,7 +14,11 @@ public class ElPastoNustatymai
     public string Siuntejas { get; set; } = "sistema@klonavimas.lt";
     // Nenurodžius SMTP serverio laiškai įrašomi kaip .eml failai į Katalogas
     public string? SmtpServeris { get; set; }
-    public int SmtpPrievadas { get; set; } = 25;
+    public int SmtpPrievadas { get; set; } = 587;
+    // Prisijungimas prie SMTP serverio (pvz., Gmail: el. pašto adresas ir programos slaptažodis)
+    public string? Naudotojas { get; set; }
+    public string? Slaptazodis { get; set; }
+    public bool Ssl { get; set; } = true;
     public string Katalogas { get; set; } = "laiskai";
 }
 
@@ -44,7 +49,13 @@ public class SmtpElPastoServeris(ElPastoNustatymai nustatymai, IWebHostEnvironme
     private SmtpClient KurtiKlienta()
     {
         if (!string.IsNullOrWhiteSpace(nustatymai.SmtpServeris))
-            return new SmtpClient(nustatymai.SmtpServeris, nustatymai.SmtpPrievadas);
+            return new SmtpClient(nustatymai.SmtpServeris, nustatymai.SmtpPrievadas)
+            {
+                EnableSsl = nustatymai.Ssl,
+                Credentials = string.IsNullOrWhiteSpace(nustatymai.Naudotojas)
+                    ? null
+                    : new NetworkCredential(nustatymai.Naudotojas, nustatymai.Slaptazodis)
+            };
         var katalogas = Path.Combine(aplinka.ContentRootPath, nustatymai.Katalogas);
         Directory.CreateDirectory(katalogas);
         return new SmtpClient { DeliveryMethod = SmtpDeliveryMethod.SpecifiedPickupDirectory, PickupDirectoryLocation = katalogas };

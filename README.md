@@ -49,6 +49,21 @@ Demo accounts (password `demo1234`):
 | laura@klonavimas.lt | Lab specialist | determine DNR-0002 suitability → order UZ-0002 is confirmed and an email is written to `laiskai/`; assign an incubator to Kiki (succeeds) and Pūkis (none suitable) |
 | asta@klonavimas.lt | Administrator | employees, their research, workload analysis |
 
+### Sending real emails
+
+When a client confirms an order, the system emails them automatically. Without an SMTP server the email is written to `src/GyvunuKlonavimoSistema/laiskai/` as an `.eml` file. To send real emails, store the SMTP login in [user secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets) so the password never lands in git. For Gmail, turn on 2-step verification and create an [app password](https://myaccount.google.com/apppasswords):
+
+```bash
+cd src/GyvunuKlonavimoSistema
+dotnet user-secrets set "ElPastas:SmtpServeris" "smtp.gmail.com"
+dotnet user-secrets set "ElPastas:SmtpPrievadas" "587"
+dotnet user-secrets set "ElPastas:Naudotojas" "your.address@gmail.com"
+dotnet user-secrets set "ElPastas:Slaptazodis" "your app password"
+dotnet user-secrets set "ElPastas:Siuntejas" "your.address@gmail.com"
+```
+
+Restart the app, log in as a client whose email address you can read, and confirm an order whose pet has a suitable DNA sample. The order page shows whether the email was sent; failures are logged. Other providers work the same way (Outlook: `smtp-mail.outlook.com`, port 587).
+
 ## Repository
 
 | Path | Contents |
