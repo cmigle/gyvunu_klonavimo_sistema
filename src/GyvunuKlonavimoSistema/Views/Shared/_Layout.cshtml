@@ -32,7 +32,7 @@
                     @if (User.Prisijunges())
                     {
                         <span title="@Roles.Pavadinimas(role)">@User.Identity!.Name</span>
-                        <a class="punktas" href="/klientas/atsijungimas" aria-current="@(veiksmas == "Atsijungimas" ? "page" : null)">Atsijungti</a>
+                        <a class="punktas" href="/prisijungimas/atsijungimas" aria-current="@(veiksmas == "Atsijungimas" ? "page" : null)">Atsijungti</a>
                     }
                     else
                     {

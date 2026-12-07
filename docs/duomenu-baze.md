@@ -1,6 +1,6 @@
 # Duomenų bazės schema
 
-Duomenų bazė realizuota pagal ataskaitos duomenų bazės schemą (4.2 pav.), gautą transformuojant dalykinės srities esybių klasių diagramą ([2.3 pav.](reikalavimai.md#23-dalykinės-srities-esybių-klasės)). SQL scenarijus – [`database/schema.sql`](../database/schema.sql), DBVS – MySQL 8.4, koduotė `utf8mb4`, rikiavimas pagal lietuvių kalbos taisykles (`utf8mb4_lt_0900_ai_ci`). Iš viso 12 lentelių.
+Duomenų bazė realizuota pagal ataskaitos duomenų bazės schemą (4.2 pav.), gautą transformuojant dalykinės srities esybių klasių diagramą ([2.32 pav.](reikalavimai.md#23-dalykinės-srities-esybių-klasės)). SQL scenarijus – [`database/schema.sql`](../database/schema.sql), DBVS – MySQL 8.4, koduotė `utf8mb4`, rikiavimas pagal lietuvių kalbos taisykles (`utf8mb4_lt_0900_ai_ci`). Iš viso 12 lentelių.
 
 Transformavimo taisyklės:
 
@@ -339,7 +339,7 @@ Darbuotojai, atliekantys DNR analizę ir klonavimą (`role = 2`). Turi visus `da
 
 ## Skirtumai nuo ataskaitos schemos (4.2 pav.)
 
-Realizacija atitinka 4.2 pav. schemą, išskyrus tris laukus, kurių kitaip realizuoti negalima. Juos reikia pataisyti ir esybių klasių diagramoje (2.3 pav.):
+Realizacija atitinka 4.2 pav. schemą, išskyrus tris laukus, kurių kitaip realizuoti negalima. Juos reikia pataisyti ir esybių klasių diagramoje (2.32 pav.):
 
 | Lentelė | Laukas | Schemoje | Realizacijoje | Priežastis |
 |---|---|---|---|---|

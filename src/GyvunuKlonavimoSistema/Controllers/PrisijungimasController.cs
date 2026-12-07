@@ -6,13 +6,14 @@ using GyvunuKlonavimoSistema.Models;
 using GyvunuKlonavimoSistema.ViewModels;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GyvunuKlonavimoSistema.Controllers;
 
-// «control» Prisijungimo valdiklis (3.1.29 pav.): tikrina duomenis pagal esybes „Klientas“ ir „Darbuotojas“
+// «control» Prisijungimo valdiklis: prisijungimas (3.1.7 pav.) ir atsijungimas (3.1.28 pav.); tikrina duomenis pagal esybes „Klientas“ ir „Darbuotojas“
 public class PrisijungimasController(KlonavimoDbContext db, IPasswordHasher<object> maisa) : ValdiklisBase
 {
     [HttpGet]
@@ -46,6 +47,18 @@ public class PrisijungimasController(KlonavimoDbContext db, IPasswordHasher<obje
 
         Sekme("Sėkmingai prisijungta.");
         return Url.IsLocalUrl(returnUrl) ? Redirect(returnUrl) : RedirectToAction("Index", "Pagrindinis");
+    }
+
+    // 2.4 pav. PA „Atsijungimas“
+    [HttpGet, Authorize]
+    public IActionResult Atsijungimas() => View();
+
+    [HttpPost, Authorize, ValidateAntiForgeryToken, ActionName("Atsijungimas")]
+    public async Task<IActionResult> Atsijungti()
+    {
+        await HttpContext.SignOutAsync();
+        Sekme("Sėkmingai atsijungta.");
+        return RedirectToAction(nameof(Index));
     }
 
     // Langas, skirtas kitai rolei

@@ -6,8 +6,8 @@ Kiekvienas panaudojimo atvejis išskaidytas į «boundary» (naudotojo sąsajos 
 
 | Valdiklis | Panaudojimo atvejai |
 |---|---|
-| Prisijungimo valdiklis | Prisijungti |
-| Kliento valdiklis | Registruotis, Atsijungti |
+| Prisijungimo valdiklis | Prisijungti, Atsijungti |
+| Kliento valdiklis | Registruotis |
 | Istorijos patikrinimo valdiklis | Patikrinti kliento istoriją (per «boundary» CourtListener API sąsają) |
 | Augintinio valdiklis | Sukurti, peržiūrėti, redaguoti, ištrinti gyvūną |
 | Dokumentų valdiklis | Peržiūrėti dokumentus, įkelti, redaguoti, ištrinti dokumentą |
@@ -93,7 +93,7 @@ Svečias iš „Pradžios lango“ pereina į „Registracijos langą“; „Kli
 
 #### Atsijungti
 
-Atsijungimas inicijuojamas per „Pagrindinį langą“ arba „Atsijungimo langą“; „Kliento valdiklis“ užbaigia sesiją.
+Naudotojas „Atsijungimo lange“ patvirtina atsijungimą; „Prisijungimo valdiklis“ užbaigia sesiją ir pateikia „Prisijungimo langą“.
 
 ![Analizės diagrama „Atsijungti“](diagramos/analize/28-atsijungti.png)
 
