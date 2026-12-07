@@ -1,33 +1,35 @@
 # Duomenų bazės schema
 
-Duomenų bazės schema gauta transformuojant dalykinės srities esybių klasių diagramą ([2.3 pav.](reikalavimai.md#23-dalykinės-srities-esybių-klasės)). SQL scenarijus – [`database/schema.sql`](../database/schema.sql), DBVS – MySQL 8.4, koduotė `utf8mb4`, rikiavimas pagal lietuvių kalbos taisykles (`utf8mb4_lt_0900_ai_ci`).
+Duomenų bazė realizuota pagal ataskaitos duomenų bazės schemą (4.2 pav.), gautą transformuojant dalykinės srities esybių klasių diagramą ([2.3 pav.](reikalavimai.md#23-dalykinės-srities-esybių-klasės)). SQL scenarijus – [`database/schema.sql`](../database/schema.sql), DBVS – MySQL 8.4, koduotė `utf8mb4`, rikiavimas pagal lietuvių kalbos taisykles (`utf8mb4_lt_0900_ai_ci`). Iš viso 12 lentelių.
 
 Transformavimo taisyklės:
 
-- kiekviena «Entity» klasė tampa lentele «table» tuo pačiu pavadinimu (mažosiomis raidėmis, žodžiai skiriami `_`);
-- kiekviena lentelė gauna pirminį raktą «PK» `id` (`INT AUTO_INCREMENT`);
-- asociacija 1 : 0..\* ar 1 : 0..1 tampa išoriniu raktu «FK» `<lentelė>_id` „daugelio“ pusėje; ryšiui 1 : 0..1 papildomai nustatomas `UNIQUE` apribojimas;
-- paveldėjimas *Darbuotojas ← Laboratorijos specialistas* realizuotas atskira lentele su bendru pirminiu raktu (*table per type*): `laboratorijos_specialistas.darbuotojas_id` yra ir «PK», ir «FK». Darbuotojas, neturintis įrašo šioje lentelėje, yra administratorius;
-- išvardijimo tipas *GyvunoTipas* realizuotas MySQL `ENUM` tipu;
-- UML tipai atvaizduojami taip: `String` → `VARCHAR`/`CHAR`/`TEXT`, `int` → `INT`/`BIGINT`, `float` → `DOUBLE` (kaina – `DECIMAL(10,2)`), `boolean` → `BOOLEAN`, `date` → `DATE` arba `DATETIME`, kai svarbus ir laikas.
+- kiekviena «Entity» klasė tampa lentele «table», pavadinta daugiskaita (mažosiomis raidėmis, žodžiai skiriami `_`): *Klientas* → `klientai`, *Užsakymas* → `uzsakymai`;
+- kiekviena lentelė gauna pirminį raktą «PK» `id`;
+- asociacija 1 : 0..\* ar 1 : 0..1 tampa išoriniu raktu «FK» `<esybė>_id` „daugelio“ pusėje; ryšiui 1 : 0..1 papildomai nustatomas `UNIQUE` apribojimas;
+- paveldėjimas *Darbuotojas ← Laboratorijos specialistas* realizuotas lentele kiekvienai konkrečiai klasei (*table per concrete class*): ir `darbuotojai`, ir `laboratorijos_specialistai` turi visus darbuotojo laukus. Atributas `role` nurodo rolę: 1 – administratorius, 2 – laboratorijos specialistas. Identifikatorius sistema skiria bendrai abiem lentelėms, todėl jis nesikartoja;
+- išvardijimo tipas *GyvunoTipas* realizuotas lentele `gyvuno_tipai`, į kurią rodo `augintiniai.tipas`;
+- UML tipai atvaizduojami taip: `String` → `VARCHAR(255)`, `int` → `INT` (asmens kodas – `BIGINT`), `float` → `DOUBLE`, `boolean` → `BOOLEAN`, `date` → `DATE`.
+
+Ataskaitos schemoje raktai vadinami `id_<Esybė>` ir `fk_<Esybė>`, o realizacijoje – `id` ir `<esybė>_id`. Tai tik pavadinimų konvencija, ryšiai tie patys.
 
 ## Schema
 
 ```mermaid
 erDiagram
-    klientas ||--o{ augintinis : turi
-    augintinis ||--o{ dokumentas : priklauso
-    augintinis ||--o| uzsakymas : "užsakomas klonuoti"
-    augintinis ||--o| dnr_pavyzdys : "paimtas iš"
-    uzsakymas ||--o| pranesimas : generuoja
-    uzsakymas ||--o| klonavimas : inicijuoja
-    dnr_pavyzdys ||--o| klonavimas : panaudoja
-    darbuotojas ||--o| laboratorijos_specialistas : "yra (paveldėjimas)"
-    laboratorijos_specialistas |o--o{ klonavimas : vykdo
-    inkubatorius |o--o{ klonavimas : priskiriamas
-    inkubatorius ||--o{ inkubatoriaus_matavimas : fiksuoja
+    klientai ||--o{ augintiniai : turi
+    gyvuno_tipai ||--o{ augintiniai : "tipas"
+    augintiniai ||--o{ dokumentai : priklauso
+    augintiniai ||--o| uzsakymai : "užsakomas klonuoti"
+    augintiniai ||--o| dnr_pavyzdziai : "paimtas iš"
+    uzsakymai ||--o| pranesimai : generuoja
+    uzsakymai ||--o| klonavimai : inicijuoja
+    dnr_pavyzdziai ||--o| klonavimai : panaudoja
+    laboratorijos_specialistai |o--o{ klonavimai : vykdo
+    inkubatoriai |o--o{ klonavimai : priskiriamas
+    inkubatoriai ||--o{ inkubatoriaus_matavimai : fiksuoja
 
-    klientas {
+    klientai {
         int id PK
         varchar vardas "NOT NULL"
         varchar pavarde "NOT NULL"
@@ -36,61 +38,64 @@ erDiagram
         bigint asmens_kodas UK "NOT NULL"
         varchar slaptazodis "NOT NULL"
         varchar istorijos_busena "NOT NULL"
-        datetime patikrinimo_data "NULL"
+        date patikrinimo_data "NULL"
     }
-    augintinis {
+    gyvuno_tipai {
+        int id PK
+        varchar name UK "NOT NULL"
+    }
+    augintiniai {
         int id PK
         varchar vardas "NOT NULL"
         varchar veisle "NOT NULL"
         int amzius "NOT NULL"
-        enum tipas "NOT NULL"
         varchar lytis "NOT NULL"
         double svoris "NOT NULL"
-        char mikroschemos_numeris UK "NOT NULL"
+        varchar mikroschemos_numeris UK "NOT NULL"
+        int tipas FK "NOT NULL"
         int klientas_id FK "NOT NULL"
     }
-    dokumentas {
+    dokumentai {
         int id PK
         varchar failo_pavadinimas "NOT NULL"
         varchar dokumento_tipas "NOT NULL"
         date ikelimo_data "NOT NULL"
         varchar failo_formatas "NOT NULL"
         date galiojimo_data "NOT NULL"
+        varchar pavadinimas "NOT NULL"
         int augintinis_id FK "NOT NULL"
     }
-    uzsakymas {
+    uzsakymai {
         int id PK
-        decimal kaina "NOT NULL"
+        double kaina "NOT NULL"
         date sukurimo_data "NOT NULL"
         boolean busena "NOT NULL"
         date patvirtinimo_data "NULL"
         int augintinis_id FK,UK "NOT NULL"
     }
-    pranesimas {
+    pranesimai {
         int id PK
-        text tekstas "NOT NULL"
-        datetime siuntimo_data "NOT NULL"
+        varchar tekstas "NOT NULL"
+        date siuntimo_data "NOT NULL"
         boolean busena "NOT NULL"
         int uzsakymas_id FK,UK "NOT NULL"
     }
-    dnr_pavyzdys {
+    dnr_pavyzdziai {
         int id PK
         date paemimo_data "NOT NULL"
         double saugojimo_temperatura "NOT NULL"
-        double dnr_koncentracija "NULL"
-        double tirpalo_turis "NULL"
-        double baltymu_tarsa "NULL"
-        double din_verte "NULL"
-        double lasteliu_gyvybingumas "NULL"
-        varchar tinkamumas "NULL"
-        date tinkamumo_data "NULL"
+        double dnr_koncentracija "NOT NULL"
+        double tirpalo_turis "NOT NULL"
+        double baltymu_tarsa "NOT NULL"
+        double din_verte "NOT NULL"
+        double lasteliu_gyvybingumas "NOT NULL"
         int augintinis_id FK,UK "NOT NULL"
     }
-    klonavimas {
+    klonavimai {
         int id PK
-        date pradzios_data "NOT NULL"
-        date pabaigos_data "NOT NULL"
-        varchar rezultatas "NULL"
+        date pradzios_data "NULL"
+        date pabaigos_data "NULL"
+        varchar rezultatas "NOT NULL"
         boolean specialisto_patvirtinimas "NOT NULL"
         boolean busena "NOT NULL"
         int uzsakymas_id FK,UK "NOT NULL"
@@ -98,7 +103,7 @@ erDiagram
         int laboratorijos_specialistas_id FK "NULL"
         int inkubatorius_id FK "NULL"
     }
-    inkubatorius {
+    inkubatoriai {
         int id PK
         varchar modelis "NOT NULL"
         varchar serijinis_numeris UK "NOT NULL"
@@ -109,24 +114,32 @@ erDiagram
         double ph_lygis "NOT NULL"
         double o2_procentas "NOT NULL"
     }
-    inkubatoriaus_matavimas {
+    inkubatoriaus_matavimai {
         int id PK
-        datetime matavimo_data "NOT NULL"
+        date matavimo_data "NOT NULL"
         double temperatura "NOT NULL"
         double dregme "NOT NULL"
         int inkubatorius_id FK "NOT NULL"
     }
-    darbuotojas {
+    darbuotojai {
         int id PK
         varchar vardas "NOT NULL"
         varchar pavarde "NOT NULL"
         varchar telefono_numeris "NOT NULL"
         varchar el_pastas UK "NOT NULL"
         double etatas "NOT NULL"
+        double role "NOT NULL"
         varchar slaptazodis "NOT NULL"
     }
-    laboratorijos_specialistas {
-        int darbuotojas_id PK,FK "NOT NULL"
+    laboratorijos_specialistai {
+        int id PK
+        varchar vardas "NOT NULL"
+        varchar pavarde "NOT NULL"
+        varchar telefono_numeris "NOT NULL"
+        varchar el_pastas UK "NOT NULL"
+        double etatas "NOT NULL"
+        double role "NOT NULL"
+        varchar slaptazodis "NOT NULL"
         boolean busena "NOT NULL"
         varchar licencijos_numeris UK "NOT NULL"
     }
@@ -138,133 +151,141 @@ Lentelės priskirtos komandos nariams taip pat, kaip esybės esybių klasių dia
 
 | Spalva | Komandos narys | Lentelės |
 |---|---|---|
-| 🟩 žalia | Vytautė Pratkevičiūtė | `uzsakymas`, `pranesimas` |
-| 🟥 rausva | Evelina Riukaitė | `dnr_pavyzdys`, `klonavimas` |
-| 🟪 violetinė | Pijus Buknys | `inkubatorius`, `inkubatoriaus_matavimas` |
-| 🟦 mėlyna | Ugnė Čiauškaitė | `darbuotojas`, `laboratorijos_specialistas` |
-| 🟨 geltona | Miglė Cirtautaitė | `klientas`, `augintinis`, `dokumentas` |
+| 🟩 žalia | Vytautė Pratkevičiūtė | `uzsakymai`, `pranesimai` |
+| 🟥 rausva | Evelina Riukaitė | `dnr_pavyzdziai`, `klonavimai` |
+| 🟪 violetinė | Pijus Buknys | `inkubatoriai`, `inkubatoriaus_matavimai` |
+| 🟦 mėlyna | Ugnė Čiauškaitė | `darbuotojai`, `laboratorijos_specialistai` |
+| 🟨 geltona | Miglė Cirtautaitė | `klientai`, `gyvuno_tipai`, `augintiniai`, `dokumentai` |
 
 Žymėjimai: **PK** – pirminis raktas, **FK** – išorinis raktas, **UK** – unikalus laukas; `NOT NULL` – privalomas laukas, `NULL` – neprivalomas.
 
 ## Lentelių aprašymas
 
-### `klientas`
+Visi tekstiniai laukai yra `VARCHAR(255)`.
+
+### `klientai`
 
 Sistemos naudotojai – klientai, užsakantys augintinių klonavimą.
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
 | `id` | `INT` | PK | taip | Kliento identifikatorius |
-| `vardas` | `VARCHAR(50)` | | taip | Vardas |
-| `pavarde` | `VARCHAR(50)` | | taip | Pavardė |
-| `el_pastas` | `VARCHAR(100)` | UK | taip | El. paštas, naudojamas prisijungti |
-| `telefono_numeris` | `VARCHAR(20)` | | taip | Telefono numeris |
-| `asmens_kodas` | `BIGINT` | UK | taip | 11 skaitmenų asmens kodas |
-| `slaptazodis` | `VARCHAR(255)` | | taip | Slaptažodžio maiša (PBKDF2), ne pats slaptažodis |
-| `istorijos_busena` | `VARCHAR(20)` | | taip | `Nepatikrintas`, `Patikrintas` arba `Netinkamas` (rasta teistumo įrašų) |
-| `patikrinimo_data` | `DATETIME` | | ne | Paskutinio CourtListener patikrinimo laikas |
+| `vardas` | `VARCHAR` | | taip | Vardas |
+| `pavarde` | `VARCHAR` | | taip | Pavardė |
+| `el_pastas` | `VARCHAR` | UK | taip | El. paštas, naudojamas prisijungti |
+| `telefono_numeris` | `VARCHAR` | | taip | Telefono numeris |
+| `asmens_kodas` | `BIGINT` | UK | taip | 11 skaitmenų asmens kodas (į `INT` netelpa) |
+| `slaptazodis` | `VARCHAR` | | taip | Slaptažodžio maiša (PBKDF2), ne pats slaptažodis |
+| `istorijos_busena` | `VARCHAR` | | taip | `Nepatikrintas`, `Patikrintas` arba `Netinkamas` (rasta teistumo įrašų) |
+| `patikrinimo_data` | `DATE` | | ne | Paskutinio CourtListener patikrinimo data; naujai užsiregistravusio kliento – tuščia |
 
-### `augintinis`
+### `gyvuno_tipai`
+
+Išvardijimo tipas *GyvunoTipas*. Lentelė užpildoma kuriant schemą.
+
+| Laukas | Tipas | Raktas | Privalomas | Aprašymas |
+|---|---|---|---|---|
+| `id` | `INT` | PK | taip | 1–7 |
+| `name` | `VARCHAR` | UK | taip | `Šuo`, `Katė`, `Triušis`, `Žirgas`, `Avis`, `Kiaulė`, `Papūga` |
+
+### `augintiniai`
 
 Klientų augintiniai, kuriuos norima klonuoti.
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
 | `id` | `INT` | PK | taip | Augintinio identifikatorius |
-| `vardas` | `VARCHAR(50)` | | taip | Augintinio vardas |
-| `veisle` | `VARCHAR(80)` | | taip | Veislė |
+| `vardas` | `VARCHAR` | | taip | Augintinio vardas |
+| `veisle` | `VARCHAR` | | taip | Veislė |
 | `amzius` | `INT` | | taip | Amžius metais (0–100) |
-| `tipas` | `ENUM` | | taip | *GyvunoTipas*: `Šuo`, `Katė`, `Triušis`, `Žirgas`, `Avis`, `Kiaulė`, `Papūga` |
-| `lytis` | `VARCHAR(10)` | | taip | `Patinas` arba `Patelė` |
+| `lytis` | `VARCHAR` | | taip | `Patinas` arba `Patelė` |
 | `svoris` | `DOUBLE` | | taip | Svoris kilogramais (> 0) |
-| `mikroschemos_numeris` | `CHAR(15)` | UK | taip | 15 skaitmenų mikroschemos numeris (ISO 11784) |
-| `klientas_id` | `INT` | FK → `klientas` | taip | Savininkas; ištrynus klientą ištrinami ir jo augintiniai |
+| `mikroschemos_numeris` | `VARCHAR` | UK | taip | 15 skaitmenų mikroschemos numeris (ISO 11784) |
+| `tipas` | `INT` | FK → `gyvuno_tipai` | taip | Gyvūno tipas |
+| `klientas_id` | `INT` | FK → `klientai` | taip | Savininkas; ištrynus klientą ištrinami ir jo augintiniai |
 
-### `dokumentas`
+### `dokumentai`
 
 Augintinio dokumentai (kilmės sertifikatai, sutartys, veterinariniai pasai). Pats failas saugomas failų saugykloje, pavadintas įrašo `id`.
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
 | `id` | `INT` | PK | taip | Dokumento identifikatorius |
-| `failo_pavadinimas` | `VARCHAR(255)` | | taip | Dokumento (failo) pavadinimas |
-| `dokumento_tipas` | `VARCHAR(50)` | | taip | `Kilmės sertifikatas`, `Sutartis`, `Veterinarinis pasas` arba `Kita` |
+| `failo_pavadinimas` | `VARCHAR` | | taip | Įkelto failo pavadinimas |
+| `dokumento_tipas` | `VARCHAR` | | taip | `Kilmės sertifikatas`, `Sutartis`, `Veterinarinis pasas` arba `Kita` |
 | `ikelimo_data` | `DATE` | | taip | Įkėlimo data |
-| `failo_formatas` | `VARCHAR(10)` | | taip | `PDF`, `JPG` arba `PNG` |
+| `failo_formatas` | `VARCHAR` | | taip | `PDF`, `JPG` arba `PNG` |
 | `galiojimo_data` | `DATE` | | taip | Galiojimo pabaigos data |
-| `augintinis_id` | `INT` | FK → `augintinis` | taip | Augintinis, kuriam priklauso dokumentas |
+| `pavadinimas` | `VARCHAR` | | taip | Kliento nurodytas dokumento pavadinimas |
+| `augintinis_id` | `INT` | FK → `augintiniai` | taip | Augintinis, kuriam priklauso dokumentas |
 
-### `uzsakymas`
+### `uzsakymai`
 
 Klonavimo užsakymai. Augintinis gali turėti ne daugiau kaip vieną užsakymą.
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
 | `id` | `INT` | PK | taip | Užsakymo identifikatorius (rodomas kaip `UZ-0001`) |
-| `kaina` | `DECIMAL(10,2)` | | taip | Kaina eurais, nustatoma pagal gyvūno tipą |
+| `kaina` | `DOUBLE` | | taip | Kaina eurais, nustatoma pagal gyvūno tipą |
 | `sukurimo_data` | `DATE` | | taip | Sukūrimo data |
 | `busena` | `BOOLEAN` | | taip | `FALSE` – nepatvirtintas, `TRUE` – patvirtintas |
-| `patvirtinimo_data` | `DATE` | | ne | Patvirtinimo data; privaloma, kai užsakymas patvirtintas |
-| `augintinis_id` | `INT` | FK → `augintinis`, UK | taip | Klonuojamas augintinis |
+| `patvirtinimo_data` | `DATE` | | ne | Užpildoma, kai klientas patvirtina užsakymą |
+| `augintinis_id` | `INT` | FK → `augintiniai`, UK | taip | Klonuojamas augintinis |
 
-### `pranesimas`
+### `pranesimai`
 
 Klientui išsiųsti pranešimai apie užsakymo patvirtinimą.
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
 | `id` | `INT` | PK | taip | Pranešimo identifikatorius |
-| `tekstas` | `TEXT` | | taip | Pagal laiško šabloną suformuotas tekstas |
-| `siuntimo_data` | `DATETIME` | | taip | Siuntimo laikas |
+| `tekstas` | `VARCHAR` | | taip | Pagal laiško šabloną suformuotas tekstas (iki 255 simbolių) |
+| `siuntimo_data` | `DATE` | | taip | Siuntimo data |
 | `busena` | `BOOLEAN` | | taip | `TRUE` – išsiųstas, `FALSE` – neišsiųstas |
-| `uzsakymas_id` | `INT` | FK → `uzsakymas`, UK | taip | Užsakymas, apie kurio patvirtinimą pranešama |
+| `uzsakymas_id` | `INT` | FK → `uzsakymai`, UK | taip | Užsakymas, apie kurio patvirtinimą pranešama |
 
-### `dnr_pavyzdys`
+### `dnr_pavyzdziai`
 
-Iš augintinio paimti DNR pavyzdžiai ir jų analizės rezultatai.
+Iš augintinio paimti DNR pavyzdžiai ir jų analizės rezultatai. Rezultatai įvedami kuriant pavyzdį. Tinkamumas nesaugomas: jį kiekvieną kartą pagal rezultatus nustato DNR tinkamumo analizė (2.20 pav.).
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
 | `id` | `INT` | PK | taip | Pavyzdžio identifikatorius (rodomas kaip `DNR-0001`) |
 | `paemimo_data` | `DATE` | | taip | Paėmimo data |
 | `saugojimo_temperatura` | `DOUBLE` | | taip | Saugojimo temperatūra, °C (norma ≤ −20) |
-| `dnr_koncentracija` | `DOUBLE` | | ne | ng/µl (norma ≥ 50) |
-| `tirpalo_turis` | `DOUBLE` | | ne | ml (norma ≥ 0,02) |
-| `baltymu_tarsa` | `DOUBLE` | | ne | A260/280 santykis (norma 1,8–2,0) |
-| `din_verte` | `DOUBLE` | | ne | DNR vientisumo skaičius (norma ≥ 7) |
-| `lasteliu_gyvybingumas` | `DOUBLE` | | ne | % (norma ≥ 80) |
-| `tinkamumas` | `VARCHAR(20)` | | ne | `Tinkamas klonuoti` arba `Netinkamas`; tuščias, kol tinkamumas nenustatytas |
-| `tinkamumo_data` | `DATE` | | ne | Tinkamumo nustatymo data |
-| `augintinis_id` | `INT` | FK → `augintinis`, UK | taip | Augintinis, iš kurio paimtas pavyzdys |
+| `dnr_koncentracija` | `DOUBLE` | | taip | ng/µl (norma ≥ 50) |
+| `tirpalo_turis` | `DOUBLE` | | taip | ml (norma ≥ 0,02) |
+| `baltymu_tarsa` | `DOUBLE` | | taip | A260/280 santykis (norma 1,8–2,0) |
+| `din_verte` | `DOUBLE` | | taip | DNR vientisumo skaičius (norma ≥ 7) |
+| `lasteliu_gyvybingumas` | `DOUBLE` | | taip | % (norma ≥ 80) |
+| `augintinis_id` | `INT` | FK → `augintiniai`, UK | taip | Augintinis, iš kurio paimtas pavyzdys |
 
-Analizės rezultatai neprivalomi, nes įvedami vėliau nei sukuriamas pavyzdys.
-
-### `klonavimas`
+### `klonavimai`
 
 Klonavimo procesai, pradedami priskyrus inkubatorių tinkamam DNR pavyzdžiui.
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
 | `id` | `INT` | PK | taip | Klonavimo identifikatorius (rodomas kaip `KL-0001`) |
-| `pradzios_data` | `DATE` | | taip | Pradžios data |
-| `pabaigos_data` | `DATE` | | taip | Numatoma pabaigos data (pagal gyvūno vaikingumo trukmę) |
-| `rezultatas` | `VARCHAR(255)` | | ne | Rezultato aprašymas |
+| `pradzios_data` | `DATE` | | ne | Pradžios data |
+| `pabaigos_data` | `DATE` | | ne | Numatoma pabaigos data; kol datų nėra, trukmė krūvio analizėje laikoma 0 d. |
+| `rezultatas` | `VARCHAR` | | taip | Rezultato aprašymas |
 | `specialisto_patvirtinimas` | `BOOLEAN` | | taip | Ar specialistas patvirtino rezultatą |
 | `busena` | `BOOLEAN` | | taip | `TRUE` – aktyvus, `FALSE` – baigtas |
-| `uzsakymas_id` | `INT` | FK → `uzsakymas`, UK | taip | Vykdomas užsakymas; kol yra klonavimas, užsakymo ištrinti negalima |
-| `dnr_pavyzdys_id` | `INT` | FK → `dnr_pavyzdys`, UK | taip | Naudojamas DNR pavyzdys; kol yra klonavimas, pavyzdžio ištrinti negalima |
-| `laboratorijos_specialistas_id` | `INT` | FK → `laboratorijos_specialistas` | ne | Vykdantis specialistas; ištrynus darbuotoją – `NULL` |
-| `inkubatorius_id` | `INT` | FK → `inkubatorius` | ne | Priskirtas inkubatorius; ištrynus inkubatorių – `NULL` |
+| `uzsakymas_id` | `INT` | FK → `uzsakymai`, UK | taip | Vykdomas užsakymas; kol yra klonavimas, užsakymo ištrinti negalima |
+| `dnr_pavyzdys_id` | `INT` | FK → `dnr_pavyzdziai`, UK | taip | Naudojamas DNR pavyzdys; kol yra klonavimas, pavyzdžio ištrinti negalima |
+| `laboratorijos_specialistas_id` | `INT` | FK → `laboratorijos_specialistai` | ne | Vykdantis specialistas; ištrynus specialistą – `NULL` |
+| `inkubatorius_id` | `INT` | FK → `inkubatoriai` | ne | Priskirtas inkubatorius; ištrynus inkubatorių – `NULL` |
 
-### `inkubatorius`
+### `inkubatoriai`
 
 Laboratorijos inkubatoriai ir jų techniniai parametrai.
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
 | `id` | `INT` | PK | taip | Inkubatoriaus identifikatorius |
-| `modelis` | `VARCHAR(100)` | | taip | Gamintojas ir modelis |
-| `serijinis_numeris` | `VARCHAR(50)` | UK | taip | Serijinis numeris |
+| `modelis` | `VARCHAR` | | taip | Gamintojas ir modelis |
+| `serijinis_numeris` | `VARCHAR` | UK | taip | Serijinis numeris |
 | `tiksline_temperatura` | `DOUBLE` | | taip | °C (20–45) |
 | `talpa` | `DOUBLE` | | taip | Talpa litrais |
 | `co2_procentas` | `DOUBLE` | | taip | CO₂ koncentracija, % (0–20) |
@@ -272,55 +293,56 @@ Laboratorijos inkubatoriai ir jų techniniai parametrai.
 | `ph_lygis` | `DOUBLE` | | taip | pH (6–8,5) |
 | `o2_procentas` | `DOUBLE` | | taip | O₂ koncentracija, % (1–21) |
 
-### `inkubatoriaus_matavimas`
+### `inkubatoriaus_matavimai`
 
-Periodiškai fiksuojami inkubatoriaus temperatūros ir drėgmės matavimai.
+Inkubatoriaus temperatūros ir drėgmės matavimai.
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
 | `id` | `INT` | PK | taip | Matavimo identifikatorius |
-| `matavimo_data` | `DATETIME` | | taip | Matavimo laikas |
+| `matavimo_data` | `DATE` | | taip | Matavimo data |
 | `temperatura` | `DOUBLE` | | taip | Išmatuota temperatūra, °C |
 | `dregme` | `DOUBLE` | | taip | Santykinė drėgmė, % |
-| `inkubatorius_id` | `INT` | FK → `inkubatorius` | taip | Inkubatorius; ištrynus jį ištrinami ir matavimai |
+| `inkubatorius_id` | `INT` | FK → `inkubatoriai` | taip | Inkubatorius; ištrynus jį ištrinami ir matavimai |
 
-### `darbuotojas`
+### `darbuotojai`
 
-Laboratorijos darbuotojai (specialistai ir administratoriai).
+Administratoriai (`role = 1`).
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
-| `id` | `INT` | PK | taip | Darbuotojo identifikatorius |
-| `vardas` | `VARCHAR(50)` | | taip | Vardas |
-| `pavarde` | `VARCHAR(50)` | | taip | Pavardė |
-| `telefono_numeris` | `VARCHAR(20)` | | taip | Telefono numeris |
-| `el_pastas` | `VARCHAR(100)` | UK | taip | El. paštas, naudojamas prisijungti |
+| `id` | `INT` | PK | taip | Darbuotojo identifikatorius, bendras su `laboratorijos_specialistai` |
+| `vardas` | `VARCHAR` | | taip | Vardas |
+| `pavarde` | `VARCHAR` | | taip | Pavardė |
+| `telefono_numeris` | `VARCHAR` | | taip | Telefono numeris |
+| `el_pastas` | `VARCHAR` | UK | taip | El. paštas, naudojamas prisijungti |
 | `etatas` | `DOUBLE` | | taip | Etato dalis (0,25–1) |
-| `slaptazodis` | `VARCHAR(255)` | | taip | Slaptažodžio maiša (PBKDF2) |
+| `role` | `DOUBLE` | | taip | Visada 1 – administratorius |
+| `slaptazodis` | `VARCHAR` | | taip | Slaptažodžio maiša (PBKDF2); nustatomas kuriant, vėliau nekeičiamas |
 
-### `laboratorijos_specialistas`
+### `laboratorijos_specialistai`
 
-Darbuotojai, atliekantys DNR analizę ir klonavimą.
+Darbuotojai, atliekantys DNR analizę ir klonavimą (`role = 2`). Turi visus `darbuotojai` laukus ir du papildomus.
 
 | Laukas | Tipas | Raktas | Privalomas | Aprašymas |
 |---|---|---|---|---|
-| `darbuotojas_id` | `INT` | PK, FK → `darbuotojas` | taip | Darbuotojo identifikatorius |
+| `id` … `slaptazodis` | | | taip | Kaip lentelėje `darbuotojai`; `role` visada 2 |
 | `busena` | `BOOLEAN` | | taip | `TRUE` – aktyvus, `FALSE` – neaktyvus |
-| `licencijos_numeris` | `VARCHAR(20)` | UK | taip | Licencijos numeris |
+| `licencijos_numeris` | `VARCHAR` | UK | taip | Licencijos numeris |
 
 ## Vientisumo apribojimai
 
-- **Kaskadinis trynimas** (`ON DELETE CASCADE`) taikomas priklausomiems duomenims: klientas → augintiniai → dokumentai, užsakymas, DNR pavyzdys; užsakymas → pranešimas; inkubatorius → matavimai; darbuotojas → specialisto įrašas.
+- **11 išorinių raktų.** Kaskadinis trynimas (`ON DELETE CASCADE`) taikomas priklausomiems duomenims: klientas → augintiniai → dokumentai, užsakymas, DNR pavyzdys; užsakymas → pranešimas; inkubatorius → matavimai.
 - **Draudžiamas trynimas** (`ON DELETE RESTRICT`): užsakymo ir DNR pavyzdžio, kurie naudojami klonavime, ištrinti negalima, todėl negalima ištrinti ir augintinio ar kliento su vykdomu klonavimu.
 - **`SET NULL`**: ištrynus specialistą ar inkubatorių, klonavimo istorija išlieka, tik be nuorodos į juos.
-- **`CHECK`** apribojimai tikrina reikšmių sritis: būsenų ir tipų sąrašus, amžiaus, svorio, etato ir inkubatoriaus parametrų ribas, datų tvarką, o patvirtintam užsakymui reikalauja patvirtinimo datos.
+- **20 `CHECK` apribojimų** tikrina reikšmių sritis: būsenų, tipų ir rolių sąrašus, amžiaus, svorio, mikroschemos numerio ilgio, etato ir inkubatoriaus parametrų ribas, datų tvarką, o patvirtintam užsakymui reikalauja patvirtinimo datos.
 
-## Skirtumai nuo esybių klasių diagramos
+## Skirtumai nuo ataskaitos schemos (4.2 pav.)
 
-Realizuojant sistemą lentelės papildytos laukais, kurių reikia veikimui, bet nėra esybių klasių diagramoje. Esybių diagramą verta atnaujinti, kad abu modeliai sutaptų:
+Realizacija atitinka 4.2 pav. schemą, išskyrus tris laukus, kurių kitaip realizuoti negalima. Juos reikia pataisyti ir esybių klasių diagramoje (2.3 pav.):
 
-| Lentelė | Laukas | Priežastis |
-|---|---|---|
-| `darbuotojas` | `slaptazodis` | Darbuotojai prisijungia prie sistemos kaip ir klientai (3.1.7 pav.) |
-| `dnr_pavyzdys` | `tinkamumas`, `tinkamumo_data` | Saugomas automatinio tinkamumo nustatymo rezultatas (2.20 pav.), pagal jį atrenkami pavyzdžiai inkubatoriaus priskyrimui |
-| `laboratorijos_specialistas` | `licencijos_numeris` | Diagramoje atributas parašytas su klaida (`licenzijos_numeris`) |
+| Lentelė | Laukas | Schemoje | Realizacijoje | Priežastis |
+|---|---|---|---|---|
+| `klientai` | `asmens_kodas` | `int` | `BIGINT` | 11 skaitmenų asmens kodas netelpa į `INT` |
+| `klientai` | `patikrinimo_data` | `NOT NULL` | `NULL` | Naujai užsiregistravusio kliento istorija dar nepatikrinta |
+| `uzsakymai` | `patvirtinimo_data` | `NOT NULL` | `NULL` | Nepatvirtintas užsakymas patvirtinimo datos neturi |
