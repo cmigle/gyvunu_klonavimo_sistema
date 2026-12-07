@@ -1,5 +1,5 @@
 -- Gyvūnų klonavimo sistema – duomenų bazės schema (MySQL 8.4)
--- Atitinka duomenų bazės schemą (4.2 pav.), gautą transformuojant esybių klasių diagramą (2.3 pav.):
+-- Atitinka duomenų bazės schemą (4.2 pav.), gautą transformuojant esybių klasių diagramą (2.32 pav.):
 -- kiekviena «Entity» klasė tampa lentele, asociacijos – išoriniais raktais,
 -- paveldėjimas Darbuotojas ← Laboratorijos specialistas – atskiromis lentelėmis su visais laukais (TPC),
 -- išvardijimo tipas GyvunoTipas – lentele gyvuno_tipai.
