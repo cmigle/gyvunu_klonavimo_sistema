@@ -133,11 +133,6 @@ public class DnrPavyzdziaiController(KlonavimoDbContext db, TimeProvider laikas)
     {
         var pavyzdys = await db.DnrPavyzdziai.FindAsync(id);
         if (pavyzdys is null) return NeraPavyzdzio();
-        var analize = DnrTinkamumoAnalize.Analizuoti(pavyzdys);
-        if (analize.Tinkamas)
-            Sekme($"Analizė atlikta: pavyzdys {pavyzdys.Kodas} tinkamas klonuoti. Sugeneruotas sėkmingos analizės sertifikatas.");
-        else
-            Klaida($"Analizė atlikta: pavyzdys {pavyzdys.Kodas} netinkamas, neatitikimų: {analize.Neatitikimai.Count}.");
         return RedirectToAction(nameof(Ataskaita), new { id });
     }
 
