@@ -1,4 +1,4 @@
-// Sistemos architektūra: Valdikliai 8. Registracijos valdiklis (kartu atsijungimas ir kliento profilis)
+// Sistemos architektūra: Valdikliai 8. Registracijos valdiklis (kartu kliento profilis)
 using System.Security.Claims;
 using GyvunuKlonavimoSistema.Data;
 using GyvunuKlonavimoSistema.Infrastructure;
@@ -14,7 +14,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GyvunuKlonavimoSistema.Controllers;
 
-// «control» Kliento valdiklis: registracija (3.1.27 pav.), atsijungimas (3.1.28 pav.) ir kliento profilis
+// «control» Kliento valdiklis: registracija (3.1.27 pav.) ir kliento profilis
 public class KlientasController(KlonavimoDbContext db, IPasswordHasher<object> maisa, DokumentuSaugykla saugykla) : ValdiklisBase
 {
     [Authorize(Roles = Roles.Klientas)]
@@ -144,18 +144,6 @@ public class KlientasController(KlonavimoDbContext db, IPasswordHasher<object> m
 
         Sekme("Paskyra sukurta. Galite prisijungti.");
         return RedirectToAction("Index", "Prisijungimas", new { elPastas });
-    }
-
-    // 2.4 pav. PA „Atsijungimas“
-    [HttpGet, Authorize]
-    public IActionResult Atsijungimas() => View();
-
-    [HttpPost, Authorize, ValidateAntiForgeryToken, ActionName("Atsijungimas")]
-    public async Task<IActionResult> Atsijungti()
-    {
-        await HttpContext.SignOutAsync();
-        Sekme("Sėkmingai atsijungta.");
-        return RedirectToAction("Index", "Prisijungimas");
     }
 
     // El. paštas unikalus tarp klientų ir darbuotojų, nes pagal jį prisijungiama
