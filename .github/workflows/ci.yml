@@ -46,7 +46,7 @@ jobs:
       - name: Check the database and pages
         run: |
           tables=$(mysql -h 127.0.0.1 -uroot -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'gyvunu_klonavimas'")
-          echo "tables: $tables"; test "$tables" -eq 11
+          echo "tables: $tables"; test "$tables" -eq 12
           curl -sf http://127.0.0.1:5181/ | grep -q "Pradžios langas"
           token=$(curl -s -c jar -b jar http://127.0.0.1:5181/prisijungimas | grep -o 'name="__RequestVerificationToken" type="hidden" value="[^"]*"' | sed 's/.*value="//;s/"$//')
           curl -s -o /dev/null -c jar -b jar --data-urlencode "ElPastas=laura@klonavimas.lt" --data-urlencode "Slaptazodis=demo1234" \
