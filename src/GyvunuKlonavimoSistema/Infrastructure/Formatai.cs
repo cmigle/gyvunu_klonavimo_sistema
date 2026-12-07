@@ -10,7 +10,7 @@ public static class Formatai
     public static readonly CultureInfo Lt = CultureInfo.GetCultureInfo("lt-LT");
     public const string Bruksnys = "–";
 
-    public static string Pinigai(decimal suma) => suma.ToString("#,##0 €", Lt);
+    public static string Pinigai(double suma) => suma.ToString("#,##0 €", Lt);
 
     public static string Skaicius(double? x, int? skaitmenys = null)
     {

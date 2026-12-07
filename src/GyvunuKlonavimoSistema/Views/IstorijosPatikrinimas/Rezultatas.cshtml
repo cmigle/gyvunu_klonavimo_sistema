@@ -16,7 +16,7 @@
     <div class="korteles-virsus"><h2>Teistumo istorijos patikrinimo rezultatas</h2>@Html.Zyma(Model.Klientas.IstorijosBusena)</div>
     <dl class="duomenys">
         <dt>Tikrintas asmuo</dt><dd>@Model.Asmuo</dd>
-        <dt>Patikrinimo data</dt><dd>@Formatai.DataLaikas(Model.Klientas.PatikrinimoData)</dd>
+        <dt>Patikrinimo data</dt><dd>@Formatai.Data(Model.Klientas.PatikrinimoData)</dd>
         <dt>CourtListener API užklausa</dt><dd><code>@Model.Uzklausa</code></dd>
         <dt>Rastų teistumo įrašų skaičius</dt><dd>@(Model.RastaIrasu?.ToString() ?? Formatai.Bruksnys)</dd>
         <dt>Rezultatas</dt>

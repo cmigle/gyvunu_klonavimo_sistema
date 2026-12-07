@@ -54,7 +54,7 @@ public class IstorijosPatikrinimasController(KlonavimoDbContext db, ICourtListen
         }
 
         k.IstorijosBusena = paieska.Irasai.Count > 0 ? IstorijosBusenos.Netinkamas : IstorijosBusenos.Patikrintas;
-        k.PatikrinimoData = laikas.GetLocalNow().DateTime;
+        k.PatikrinimoData = DateOnly.FromDateTime(laikas.GetLocalNow().DateTime);
         await db.SaveChangesAsync();
 
         TempData[RezultatoRaktas] = JsonSerializer.Serialize(paieska);

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using GyvunuKlonavimoSistema.Data;
@@ -6,6 +7,10 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.WebEncoders;
+
+// Formų skaičiai („38.5“) nuskaitomi nepriklausomai nuo serverio kultūros (pvz., lt-LT tikėtųsi kablelio);
+// rodomi skaičiai formatuojami lietuviškai per Formatai
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
 

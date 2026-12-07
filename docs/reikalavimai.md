@@ -22,7 +22,7 @@ Naudotojų tipai:
 
 ### 1.2. Funkcijų hierarchija
 
-Kiekviena posistemė turi pagrindines (kūrimo, peržiūros, redagavimo, trynimo) ir automatines funkcijas: užsakymo duomenų pilnumo patikrinimą, kliento augintinių informacijos suvestinę, DNR pavyzdžio tinkamumo nustatymą, inkubatoriaus priskyrimą ir darbuotojų darbo krūvio analizę.
+Kiekviena posistemė turi pagrindines (kūrimo, peržiūros, redagavimo, trynimo) ir automatines funkcijas: kliento teistumo istorijos patikrinimą, kliento informavimą apie užsakymo patvirtinimą, DNR pavyzdžio tinkamumo nustatymą, inkubatoriaus priskyrimą ir darbuotojų darbo krūvio analizę.
 
 ![Funkcijų hierarchijos diagrama](diagramos/funkciju-hierarchija.jpg)
 
@@ -118,7 +118,7 @@ Nepatvirtintam užsakymui pateikiamas ištrynimo patvirtinimo langas; patvirtint
 
 #### Patvirtinti užsakymą
 
-Sistema patikrina užsakymo būseną ir DNR pavyzdžio tinkamumą. Jei pavyzdys tinkamas klonuoti, užsakymas patvirtinamas ir per el. pašto serverį išsiunčiamas pranešimas.
+Klientas užsakymų sąraše pasirenka užsakymą ir jį patvirtina. Sistema patikrina užsakymo būseną ir DNR pavyzdžio tinkamumą. Jei pavyzdys tinkamas klonuoti, užsakymas patvirtinamas ir per el. pašto serverį išsiunčiamas pranešimas.
 
 ![PA „Patvirtinti užsakymą“](diagramos/sekos/15-patvirtinti-uzsakyma.png)
 

@@ -19,7 +19,7 @@
             <dt>Pradžios data</dt><dd>@Formatai.Data(k.PradziosData)</dd>
             <dt>Pabaigos data</dt><dd>@Formatai.Data(k.PabaigosData)</dd>
             <dt>Trukmė</dt><dd>@k.TrukmeDienomis d.</dd>
-            <dt>Rezultatas</dt><dd>@(k.Rezultatas ?? Formatai.Bruksnys)</dd>
+            <dt>Rezultatas</dt><dd>@k.Rezultatas</dd>
             <dt>Specialisto patvirtinimas</dt><dd>@Html.Zyma(k.SpecialistoPatvirtinimas ? "Taip" : "Ne")</dd>
             <dt>Būsena</dt><dd>@k.BusenosPavadinimas</dd>
         </dl>
@@ -30,7 +30,7 @@
             <dt>Užsakymas</dt><dd>@u.Numeris (@u.BusenosPavadinimas.ToLower())</dd>
             <dt>Klientas</dt><dd>@u.Augintinis.Klientas.VardasPavarde</dd>
             <dt>Augintinis</dt><dd>@u.Augintinis.Pavadinimas</dd>
-            <dt>DNR pavyzdys</dt><dd>@k.DnrPavyzdys.Kodas @Html.Zyma(k.DnrPavyzdys.Tinkamumas ?? Tinkamumai.Neivertintas)</dd>
+            <dt>DNR pavyzdys</dt><dd>@k.DnrPavyzdys.Kodas @Html.Zyma(DnrTinkamumoAnalize.Statusas(k.DnrPavyzdys))</dd>
             <dt>Inkubatorius</dt><dd>@(k.Inkubatorius is null ? "Nepriskirtas" : $"{k.Inkubatorius.Modelis} ({k.Inkubatorius.SerijinisNumeris})")</dd>
         </dl>
     </div>

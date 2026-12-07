@@ -12,7 +12,7 @@ public static class Zymos
     {
         ["sekme"] = ["Patvirtintas", Tinkamumai.Tinkamas, "Laisvas", "Aktyvus", IstorijosBusenos.Patikrintas, "Išsiųstas",
             "Galioja", DarboKruvioAnalize.Normalus, "Tinka", "Atitinka", "Taip"],
-        ["ispejimas"] = ["Nepatvirtintas", Tinkamumai.Neivertintas, IstorijosBusenos.Nepatikrintas],
+        ["ispejimas"] = ["Nepatvirtintas", IstorijosBusenos.Nepatikrintas],
         ["klaida"] = [Tinkamumai.Netinkamas, "Nebegalioja", DarboKruvioAnalize.Didelis, "Netinka", "Neatitinka", "Neišsiųstas"],
         ["info"] = ["Užimtas", DarboKruvioAnalize.Mazas, "Laboratorijos specialistas", "Vykdomas"]
     };

@@ -195,10 +195,11 @@ classDiagram
         +Perziura(id)
         +Redaguoti(id, forma)
         +Istrinti(id)
+        +Patvirtinti(id)
     }
     class UzsakymoPatvirtinimas {
         <<control>>
-        +PatvirtintiJeiTinkaAsync(augintinisId)
+        +PatvirtintiAsync(uzsakymas) PatvirtinimoRezultatas
     }
     class Uzsakymas { <<entity>> }
     class Pranesimas { <<entity>> }
@@ -217,6 +218,7 @@ classDiagram
     UzsakymaiController --> Klientas
     UzsakymoPatvirtinimas --> Uzsakymas
     UzsakymoPatvirtinimas --> Pranesimas
+    UzsakymoPatvirtinimas --> DnrTinkamumoAnalize
 ```
 
 ### DNR pavyzdžio valdymas
@@ -243,7 +245,6 @@ classDiagram
         <<control>>
         +Analizuoti(pavyzdys) TinkamumoRezultatas
     }
-    class UzsakymoPatvirtinimas { <<control>> }
     class DnrPavyzdys { <<entity>> }
     class Augintinis { <<entity>> }
 
@@ -253,7 +254,6 @@ classDiagram
     DnrRedagavimoForma --> DnrPavyzdziaiController
     DnrAtaskaitosLangas --> DnrPavyzdziaiController
     DnrPavyzdziaiController --> DnrTinkamumoAnalize
-    DnrPavyzdziaiController --> UzsakymoPatvirtinimas
     DnrPavyzdziaiController --> DnrPavyzdys
     DnrPavyzdziaiController --> Augintinis
 ```
@@ -346,7 +346,7 @@ classDiagram
 
 ## Esybės («entity»)
 
-Modelio klasės sutampa su [esybių klasių diagrama](reikalavimai.md#23-dalykinės-srities-esybių-klasės): `Klientas`, `Augintinis`, `GyvunoTipas`, `Dokumentas`, `Uzsakymas`, `Pranesimas`, `DnrPavyzdys`, `Klonavimas`, `Inkubatorius`, `InkubatoriausMatavimas`, `Darbuotojas`, `LaboratorijosSpecialistas`. `KlonavimoDbContext` jas susieja su lentelėmis: savybė `DnrPavyzdysId` → stulpelis `dnr_pavyzdys_id`, `GyvunoTipas` → `ENUM`, paveldėjimas → atskira lentelė `laboratorijos_specialistas` (*table per type*).
+Modelio klasės sutampa su [esybių klasių diagrama](reikalavimai.md#23-dalykinės-srities-esybių-klasės): `Klientas`, `Augintinis`, `GyvunoTipas`, `Dokumentas`, `Uzsakymas`, `Pranesimas`, `DnrPavyzdys`, `Klonavimas`, `Inkubatorius`, `InkubatoriausMatavimas`, `Darbuotojas`, `LaboratorijosSpecialistas`. `KlonavimoDbContext` jas susieja su lentelėmis: savybė `DnrPavyzdysId` → stulpelis `dnr_pavyzdys_id`, `GyvunoTipas` → lentelė `gyvuno_tipai`, paveldėjimas → dvi lentelės su visais laukais `darbuotojai` ir `laboratorijos_specialistai` (*table per concrete class*, rolė nurodoma atributu `role`). Lentelių pavadinimai – daugiskaita.
 
 ## Projekto struktūra
 

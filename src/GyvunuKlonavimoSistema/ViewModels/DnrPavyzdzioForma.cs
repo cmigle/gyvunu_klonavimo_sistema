@@ -22,20 +22,20 @@ public class DnrPavyzdzioForma
     [Display(Name = "Sugeneruoti ir spausdinti pavyzdžio etiketę")]
     public bool SpausdintiEtikete { get; set; } = true;
 
-    // Analizės rezultatai įvedami redagavimo formoje
-    [Display(Name = "DNR koncentracija (ng/µl)"), Range(0, double.MaxValue)]
+    // Analizės rezultatai privalomi (DB – NOT NULL): įvedami kuriant, keičiami redaguojant
+    [Display(Name = "DNR koncentracija (ng/µl)"), Required, Range(0, double.MaxValue)]
     public double? DnrKoncentracija { get; set; }
 
-    [Display(Name = "Tirpalo tūris (ml)"), Range(0, double.MaxValue)]
+    [Display(Name = "Tirpalo tūris (ml)"), Required, Range(0, double.MaxValue)]
     public double? TirpaloTuris { get; set; }
 
-    [Display(Name = "Baltymų tarša (A260/280)"), Range(0, double.MaxValue)]
+    [Display(Name = "Baltymų tarša (A260/280)"), Required, Range(0, double.MaxValue)]
     public double? BaltymuTarsa { get; set; }
 
-    [Display(Name = "DIN vertė"), Range(0, double.MaxValue)]
+    [Display(Name = "DIN vertė"), Required, Range(0, double.MaxValue)]
     public double? DinVerte { get; set; }
 
-    [Display(Name = "Ląstelių gyvybingumas (%)"), Range(0, 100)]
+    [Display(Name = "Ląstelių gyvybingumas (%)"), Required, Range(0, 100)]
     public double? LasteliuGyvybingumas { get; set; }
 
     // Užpildo valdiklis
@@ -47,7 +47,7 @@ public class DnrPavyzdzioForma
 
 public record DnrSarasas(List<DnrPavyzdys> Pavyzdziai, DnrPavyzdys? Etikete);
 
-public record DnrAtaskaita(DnrPavyzdys Pavyzdys, TinkamumoRezultatas Analize);
+public record DnrAtaskaita(DnrPavyzdys Pavyzdys, TinkamumoRezultatas Analize, DateOnly Data);
 
 public static class DnrEtikete
 {

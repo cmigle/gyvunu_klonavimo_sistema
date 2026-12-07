@@ -15,15 +15,15 @@ The user interface and the domain model are in Lithuanian, as the course require
 | Subsystem | Highlights |
 |---|---|
 | Clients and pets | Registration and login for clients and staff, pet profiles, document upload (PDF/JPG/PNG), criminal record check through the CourtListener API |
-| Orders | Price by animal type, an order per pet, edits only while unconfirmed; **confirmed automatically** once the pet's DNA sample passes analysis, with an email to the client |
-| DNA samples | Sample registration with printable labels, lab results entry, automatic suitability check against six biological thresholds with a certificate or rejection report |
+| Orders | Price by animal type, an order per pet, edits with a review step while unconfirmed; **the client confirms the order**, which is allowed only once the pet's DNA sample passes analysis, and gets a confirmation email |
+| DNA samples | Sample registration with printable labels, lab results entered with the sample, automatic suitability check against six biological thresholds with a certificate or rejection report |
 | Incubators | Equipment parameters and measurements, automatic assignment of the closest-matching free incubator to an embryo |
 | Employees | Staff management, each specialist's cloning history, workload analysis (low / normal / high) |
 
 ## How it is built
 
 - **ASP.NET Core MVC on .NET 10** – the analysis model's «boundary» windows are Razor views, «control» classes are controllers, «entity» classes are EF Core models ([architecture](docs/architektura.md))
-- **MySQL 8.4, schema first** – the app creates its database from [`database/schema.sql`](database/schema.sql), the same script documented in [the database schema](docs/duomenu-baze.md): 11 tables with foreign keys, unique and `CHECK` constraints
+- **MySQL 8.4, schema first** – the app creates its database from [`database/schema.sql`](database/schema.sql), the same script documented in [the database schema](docs/duomenu-baze.md): 12 tables with foreign keys, unique and `CHECK` constraints
 - **Automatic functions as pure code** – DNA suitability, incubator assignment and workload analysis have no database dependency and are covered by xUnit tests
 - **External systems behind interfaces** – CourtListener (demo data without an API token) and SMTP (emails saved as `.eml` without a server)
 - **CI** – GitHub Actions builds, runs the tests and starts the app against a MySQL container on every pull request

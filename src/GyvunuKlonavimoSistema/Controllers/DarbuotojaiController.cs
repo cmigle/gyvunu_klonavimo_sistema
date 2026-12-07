@@ -46,6 +46,9 @@ public class DarbuotojaiController(KlonavimoDbContext db, IPasswordHasher<object
             ? new LaboratorijosSpecialistas { LicencijosNumeris = forma.LicencijosNumeris!.Trim(), Busena = forma.Busena }
             : new Darbuotojas();
         Perkelti(forma, darbuotojas);
+        // Paveldėjimas TPC: identifikatorius bendras abiem lentelėms (darbuotojai ir laboratorijos_specialistai)
+        darbuotojas.Id = (await db.Darbuotojai.MaxAsync(d => (int?)d.Id) ?? 0) + 1;
+        darbuotojas.Slaptazodis = maisa.HashPassword(new object(), forma.Slaptazodis!);
         db.Darbuotojai.Add(darbuotojas);
         await db.SaveChangesAsync();
         Sekme($"Darbuotojas {darbuotojas.VardasPavarde} sėkmingai sukurtas.");
@@ -66,7 +69,7 @@ public class DarbuotojaiController(KlonavimoDbContext db, IPasswordHasher<object
         return View(new DarbuotojoPerziurosModelis { Darbuotojas = darbuotojas, Kruvis = kruvis });
     }
 
-    // 2.23 pav. PA „Redaguoti darbuotoją“: rolė nekeičiama, slaptažodis keičiamas tik įvedus naują
+    // 2.23 pav. PA „Redaguoti darbuotoją“: rolė ir slaptažodis ({readOnly}) nekeičiami
     [HttpGet]
     public async Task<IActionResult> Redaguoti(int id)
     {
@@ -83,6 +86,8 @@ public class DarbuotojaiController(KlonavimoDbContext db, IPasswordHasher<object
         if (darbuotojas is null) return DarbuotojoNera();
         ViewData["Aprasas"] = $"Redaguojami darbuotojo {darbuotojas.VardasPavarde} duomenys.";
         forma.Role = DarbuotojuRoles.Role(darbuotojas);
+        forma.Slaptazodis = null;
+        ModelState.Remove(nameof(forma.Slaptazodis));
         if (!await Tikrinti(forma, id)) return View(forma);
 
         Perkelti(forma, darbuotojas);
@@ -212,7 +217,6 @@ public class DarbuotojaiController(KlonavimoDbContext db, IPasswordHasher<object
         d.TelefonoNumeris = forma.TelefonoNumeris.Trim();
         d.ElPastas = forma.ElPastas.Trim();
         d.Etatas = forma.Etatas!.Value;
-        if (!string.IsNullOrEmpty(forma.Slaptazodis)) d.Slaptazodis = maisa.HashPassword(new object(), forma.Slaptazodis);
     }
 
     private IActionResult DarbuotojoNera()

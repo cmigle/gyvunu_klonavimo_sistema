@@ -16,9 +16,10 @@
 }
 
 <div class="kortele">
-    <div class="korteles-virsus"><h2>@d.FailoPavadinimas</h2>@Html.Zyma(d.Galioja(Model.Siandien) ? "Galioja" : "Nebegalioja")</div>
+    <div class="korteles-virsus"><h2>@d.Pavadinimas</h2>@Html.Zyma(d.Galioja(Model.Siandien) ? "Galioja" : "Nebegalioja")</div>
     <dl class="duomenys">
-        <dt>Pavadinimas</dt><dd>@d.FailoPavadinimas</dd>
+        <dt>Pavadinimas</dt><dd>@d.Pavadinimas</dd>
+        <dt>Failo pavadinimas</dt><dd>@d.FailoPavadinimas</dd>
         <dt>Dokumento tipas</dt><dd>@d.DokumentoTipas</dd>
         <dt>Augintinis</dt><dd>@a.Pavadinimas</dd>
         <dt>Įkėlimo data</dt><dd>@Formatai.Data(d.IkelimoData)</dd>

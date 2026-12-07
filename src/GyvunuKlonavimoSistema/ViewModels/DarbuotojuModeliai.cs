@@ -33,7 +33,7 @@ public class DarbuotojoForma
     [Display(Name = "Būsena")]
     public bool Busena { get; set; } = true;
 
-    // Kuriant – pradinis slaptažodis (privalomas), redaguojant – naujas (neprivalomas)
+    // Slaptažodis {readOnly}: įvedamas tik kuriant darbuotoją, redaguojant nekeičiamas
     [Display(Name = "Slaptažodis"), MinLength(8), DataType(DataType.Password)]
     public string? Slaptazodis { get; set; }
 
@@ -50,7 +50,8 @@ public class DarbuotojoForma
 
 public static class DarbuotojuRoles
 {
-    public static string Role(Darbuotojas d) => d is LaboratorijosSpecialistas ? Roles.Specialistas : Roles.Administratorius;
+    public static string Role(Darbuotojas d) =>
+        d.Role == DarbuotojoRoles.LaboratorijosSpecialistas ? Roles.Specialistas : Roles.Administratorius;
     public static string Pavadinimas(Darbuotojas d) => Roles.Pavadinimas(Role(d));
 }
 

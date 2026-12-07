@@ -8,10 +8,33 @@
     ViewData["Pagalba"] = "Galima pasirinkti augintinį, kuris dar neturi kito užsakymo.";
 }
 
-<form class="kortele" method="post" novalidate>
-    <partial name="_AugintinioPasirinkimas" model="Model" />
-    <div class="mygtukai">
-        <button type="submit" class="mygtukas">Išsaugoti pakeitimus</button>
-        <a class="mygtukas antrinis" href="/uzsakymai">Atšaukti</a>
-    </div>
-</form>
+@if (Model.Perziura is { } a)
+{
+    @* 2.13 pav.: pateikiama pakeistų duomenų peržiūra *@
+    <form class="kortele" method="post" novalidate>
+        <input type="hidden" asp-for="AugintinisId">
+        <div class="korteles-virsus"><h2>Pakeistų duomenų peržiūra</h2>@Html.Zyma(Model.Uzsakymas.BusenosPavadinimas)</div>
+        <dl class="duomenys">
+            <dt>Užsakymas</dt><dd>@Model.Uzsakymas.Numeris</dd>
+            <dt>Augintinis</dt><dd>@a.Vardas</dd>
+            <dt>Tipas</dt><dd>@a.Tipas</dd>
+            <dt>Veislė</dt><dd>@a.Veisle</dd>
+            <dt>Kaina</dt><dd>@Formatai.Pinigai(KlonavimoNormos.Kainos[a.Tipas])</dd>
+            <dt>Sukūrimo data</dt><dd>@Formatai.Data(Model.Uzsakymas.SukurimoData)</dd>
+        </dl>
+        <div class="mygtukai" style="margin-top: 16px">
+            <button type="submit" class="mygtukas" name="veiksmas" value="pateikti">Išsaugoti pakeitimus</button>
+            <button type="submit" class="mygtukas antrinis" name="veiksmas" value="grizti">Grįžti redaguoti</button>
+        </div>
+    </form>
+}
+else
+{
+    <form class="kortele" method="post" novalidate>
+        <partial name="_AugintinioPasirinkimas" model="Model" />
+        <div class="mygtukai">
+            <button type="submit" class="mygtukas" name="veiksmas" value="perziureti">Peržiūrėti pakeitimus</button>
+            <a class="mygtukas antrinis" href="/uzsakymai">Atšaukti</a>
+        </div>
+    </form>
+}

@@ -48,6 +48,9 @@ public class PagrindinisController(KlonavimoDbContext db) : ValdiklisBase
     private async Task<PagrindinisModelis> SpecialistoLangas()
     {
         var inkubatoriai = await db.Inkubatoriai.ToListAsync();
+        var pavyzdziai = await db.DnrPavyzdziai.Include(d => d.Augintinis).ThenInclude(a => a.Uzsakymas)
+            .Include(d => d.Klonavimas).ToListAsync();
+        var tinkami = pavyzdziai.Where(d => DnrTinkamumoAnalize.Analizuoti(d).Tinkamas).ToList();
         return new()
         {
             Vardas = (await db.Darbuotojai.FindAsync(NaudotojoId))?.Vardas,
@@ -55,11 +58,9 @@ public class PagrindinisController(KlonavimoDbContext db) : ValdiklisBase
                 .OrderByDescending(d => d.PaemimoData).ThenByDescending(d => d.Id).Take(5).ToListAsync(),
             Rodikliai =
             [
-                new("DNR pavyzdžiai", await db.DnrPavyzdziai.CountAsync()),
-                new("Laukia tinkamumo nustatymo", await db.DnrPavyzdziai.CountAsync(d => d.Tinkamumas == null)),
-                new("Laukia inkubatoriaus", await db.DnrPavyzdziai.CountAsync(d =>
-                    d.Tinkamumas == Tinkamumai.Tinkamas && d.Klonavimas == null
-                    && d.Augintinis.Uzsakymas != null && d.Augintinis.Uzsakymas.Busena)),
+                new("DNR pavyzdžiai", pavyzdziai.Count),
+                new("Tinkami klonuoti", tinkami.Count),
+                new("Laukia inkubatoriaus", tinkami.Count(d => d.Klonavimas == null && d.Augintinis.Uzsakymas is { Busena: true })),
                 new("Laisvi inkubatoriai", $"{inkubatoriai.Count(i => !i.Busena)} / {inkubatoriai.Count}")
             ]
         };

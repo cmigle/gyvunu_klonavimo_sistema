@@ -5,7 +5,7 @@ public class Pranesimas
 {
     public int Id { get; set; }
     public string Tekstas { get; set; } = "";
-    public DateTime SiuntimoData { get; set; }
+    public DateOnly SiuntimoData { get; set; }
     public bool Busena { get; set; }
 
     public int UzsakymasId { get; set; }

@@ -56,7 +56,7 @@
                     var zenklas = nuokrypis > 0 ? "+" : nuokrypis < 0 ? "−" : "±";
                     var tinka = Math.Abs(nuokrypis) <= GyvunuKlonavimoSistema.Services.KlonavimoNormos.LeidziamasTemperaturosNuokrypis;
                     <tr>
-                        <td>@Formatai.DataLaikas(m.MatavimoData)</td>
+                        <td>@Formatai.Data(m.MatavimoData)</td>
                         <td class="skaicius">@Formatai.SuVienetais(m.Temperatura, "°C", 1)</td>
                         <td class="skaicius">@Html.Zyma($"{zenklas}{Formatai.Skaicius(Math.Abs(nuokrypis), 1)} °C", tinka ? "sekme" : "klaida")</td>
                         <td class="skaicius">@Formatai.SuVienetais(m.Dregme, "%", 1)</td>

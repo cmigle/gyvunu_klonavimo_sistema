@@ -4,9 +4,9 @@ namespace GyvunuKlonavimoSistema.Models;
 public class Klonavimas
 {
     public int Id { get; set; }
-    public DateOnly PradziosData { get; set; }
-    public DateOnly PabaigosData { get; set; }
-    public string? Rezultatas { get; set; }
+    public DateOnly? PradziosData { get; set; }
+    public DateOnly? PabaigosData { get; set; }
+    public string Rezultatas { get; set; } = "";
     public bool SpecialistoPatvirtinimas { get; set; }
     public bool Busena { get; set; } = true;
 
@@ -20,6 +20,7 @@ public class Klonavimas
     public Inkubatorius? Inkubatorius { get; set; }
 
     public string Numeris => $"KL-{Id:D4}";
-    public int TrukmeDienomis => PabaigosData.DayNumber - PradziosData.DayNumber;
+    // Datos neprivalomos: kol kurios nors nėra, trukmė laikoma 0 d.
+    public int TrukmeDienomis => PradziosData is { } pradzia && PabaigosData is { } pabaiga ? pabaiga.DayNumber - pradzia.DayNumber : 0;
     public string BusenosPavadinimas => Busena ? "Aktyvus" : "Baigtas";
 }

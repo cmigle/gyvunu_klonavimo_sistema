@@ -10,7 +10,6 @@ public static class DemonstraciniaiDuomenys
     public const string Slaptazodis = "demo1234";
 
     private static DateOnly D(string data) => DateOnly.Parse(data);
-    private static DateTime Dl(string data) => DateTime.Parse(data);
 
     public static async Task SukurtiAsync(KlonavimoDbContext db, IPasswordHasher<object> maisa)
     {
@@ -18,11 +17,11 @@ public static class DemonstraciniaiDuomenys
 
         var klientai = new[]
         {
-            Klientas(1, "Jonas", "Petrauskas", "jonas@pavyzdys.lt", "+37061234567", 38901151234, "2026-08-18 10:42"),
+            Klientas(1, "Jonas", "Petrauskas", "jonas@pavyzdys.lt", "+37061234567", 38901151234, "2026-08-18"),
             Klientas(2, "Rūta", "Kazlauskienė", "ruta@pavyzdys.lt", "+37062345678", 48705152345, null),
-            Klientas(3, "Tomas", "Žukauskas", "tomas@pavyzdys.lt", "+37063456789", 39203034567, "2026-05-28 14:05"),
-            Klientas(4, "Ieva", "Mikalauskaitė", "ieva@pavyzdys.lt", "+37064567890", 49511214321, "2026-09-02 09:17"),
-            Klientas(5, "Andrius", "Paulauskas", "andrius@pavyzdys.lt", "+37065678901", 38407306543, "2026-09-30 16:31")
+            Klientas(3, "Tomas", "Žukauskas", "tomas@pavyzdys.lt", "+37063456789", 39203034567, "2026-05-28"),
+            Klientas(4, "Ieva", "Mikalauskaitė", "ieva@pavyzdys.lt", "+37064567890", 49511214321, "2026-09-02"),
+            Klientas(5, "Andrius", "Paulauskas", "andrius@pavyzdys.lt", "+37065678901", 38407306543, "2026-09-30")
         };
         foreach (var k in klientai) k.Slaptazodis = slaptazodis;
         db.Klientai.AddRange(klientai);
@@ -45,20 +44,20 @@ public static class DemonstraciniaiDuomenys
 
         // Žaibas (3) ir Kiki (11) dokumentų neturi – rodomas pranešimas „Dokumentų nėra“
         db.Dokumentai.AddRange(
-            Dokumentas(1, 1, "reksas-kilmes-sertifikatas.pdf", "Kilmės sertifikatas", "2026-08-20", "2031-08-20"),
-            Dokumentas(2, 1, "sutartis-UZ-0001.pdf", "Sutartis", "2026-08-22", "2027-08-22"),
-            Dokumentas(3, 1, "reksas-pasas.jpg", "Veterinarinis pasas", "2026-08-20", "2027-01-10"),
-            Dokumentas(4, 2, "murka-sertifikatas.png", "Kilmės sertifikatas", "2026-10-10", "2031-10-10"),
-            Dokumentas(5, 4, "pifas-pasas.pdf", "Veterinarinis pasas", "2025-03-01", "2026-03-01"),
-            Dokumentas(6, 5, "bella-sertifikatas.pdf", "Kilmės sertifikatas", "2026-05-29", "2031-05-29"),
-            Dokumentas(7, 5, "sutartis-UZ-0003.pdf", "Sutartis", "2026-05-30", "2027-05-30"),
-            Dokumentas(8, 6, "baltuke-pasas.jpg", "Veterinarinis pasas", "2026-09-30", "2028-09-30"),
-            Dokumentas(9, 7, "pukis-sertifikatas.pdf", "Kilmės sertifikatas", "2026-10-28", "2031-10-28"),
-            Dokumentas(10, 8, "rokis-sertifikatas.pdf", "Kilmės sertifikatas", "2026-09-05", "2031-09-05"),
-            Dokumentas(11, 9, "snieguole-sertifikatas.png", "Kilmės sertifikatas", "2026-09-19", "2031-09-19"),
-            Dokumentas(12, 10, "kastonas-sertifikatas.pdf", "Kilmės sertifikatas", "2026-02-12", "2031-02-12"),
-            Dokumentas(13, 12, "bekonas-pasas.pdf", "Veterinarinis pasas", "2026-09-25", "2028-09-25"),
-            Dokumentas(14, 13, "usas-sertifikatas.jpg", "Kilmės sertifikatas", "2026-10-04", "2031-10-04"));
+            Dokumentas(1, 1, "Reksas – kilmės sertifikatas", "reksas-kilmes-sertifikatas.pdf", "Kilmės sertifikatas", "2026-08-20", "2031-08-20"),
+            Dokumentas(2, 1, "Klonavimo sutartis UZ-0001", "sutartis-UZ-0001.pdf", "Sutartis", "2026-08-22", "2027-08-22"),
+            Dokumentas(3, 1, "Reksas – veterinarinis pasas", "reksas-pasas.jpg", "Veterinarinis pasas", "2026-08-20", "2027-01-10"),
+            Dokumentas(4, 2, "Murka – kilmės sertifikatas", "murka-sertifikatas.png", "Kilmės sertifikatas", "2026-10-10", "2031-10-10"),
+            Dokumentas(5, 4, "Pifas – veterinarinis pasas", "pifas-pasas.pdf", "Veterinarinis pasas", "2025-03-01", "2026-03-01"),
+            Dokumentas(6, 5, "Bella – kilmės sertifikatas", "bella-sertifikatas.pdf", "Kilmės sertifikatas", "2026-05-29", "2031-05-29"),
+            Dokumentas(7, 5, "Klonavimo sutartis UZ-0003", "sutartis-UZ-0003.pdf", "Sutartis", "2026-05-30", "2027-05-30"),
+            Dokumentas(8, 6, "Baltukė – veterinarinis pasas", "baltuke-pasas.jpg", "Veterinarinis pasas", "2026-09-30", "2028-09-30"),
+            Dokumentas(9, 7, "Pūkis – kilmės sertifikatas", "pukis-sertifikatas.pdf", "Kilmės sertifikatas", "2026-10-28", "2031-10-28"),
+            Dokumentas(10, 8, "Rokis – kilmės sertifikatas", "rokis-sertifikatas.pdf", "Kilmės sertifikatas", "2026-09-05", "2031-09-05"),
+            Dokumentas(11, 9, "Snieguolė – kilmės sertifikatas", "snieguole-sertifikatas.png", "Kilmės sertifikatas", "2026-09-19", "2031-09-19"),
+            Dokumentas(12, 10, "Kaštonas – kilmės sertifikatas", "kastonas-sertifikatas.pdf", "Kilmės sertifikatas", "2026-02-12", "2031-02-12"),
+            Dokumentas(13, 12, "Bekonas – veterinarinis pasas", "bekonas-pasas.pdf", "Veterinarinis pasas", "2026-09-25", "2028-09-25"),
+            Dokumentas(14, 13, "Ūsas – kilmės sertifikatas", "usas-sertifikatas.jpg", "Kilmės sertifikatas", "2026-10-04", "2031-10-04"));
 
         var uzsakymai = new[]
         {
@@ -77,25 +76,24 @@ public static class DemonstraciniaiDuomenys
         };
         db.Uzsakymai.AddRange(uzsakymai);
 
-        var t = Tinkamumai.Tinkamas;
         var dnr = new[]
         {
-            Dnr(1, 1, "2026-08-25", 152.4, 0.2, 1.86, 8.6, 94.5, t, "2026-09-01"),
-            // Rezultatai įvesti, bet tinkamumas dar nenustatytas: nustačius – UZ-0002 patvirtinamas automatiškai
-            Dnr(2, 2, "2026-10-14", 98.1, 0.15, 1.91, 8.1, 91, null, null),
-            Dnr(3, 5, "2026-06-02", 134, 0.18, 1.88, 8.9, 95.2, t, "2026-06-06"),
-            Dnr(4, 6, "2026-10-05", 31.5, 0.12, 1.62, 5.9, 72.4, Tinkamumai.Netinkamas, "2026-10-09"),
-            Dnr(5, 7, "2026-11-01", 87.6, 0.1, 1.84, 7.6, 88.3, t, "2026-11-03"),
-            Dnr(6, 11, "2026-11-02", 64.2, 0.08, 1.83, 7.4, 86.1, t, "2026-11-04"),
-            Dnr(7, 8, "2026-09-10", 120.7, 0.2, 1.9, 8.4, 93.1, t, "2026-09-15"),
-            Dnr(8, 9, "2026-09-23", 101.3, 0.16, 1.87, 8, 90.6, t, "2026-09-28"),
-            Dnr(9, 10, "2026-02-18", 76.2, 0.25, 1.82, 7.3, 84, t, "2026-02-25"),
-            Dnr(10, 12, "2026-10-01", 143.9, 0.22, 1.93, 8.8, 92.7, t, "2026-10-07"),
-            Dnr(11, 13, "2026-10-08", 110.5, 0.17, 1.89, 8.2, 91.8, t, "2026-10-13"),
-            // Pifo pavyzdys: rezultatai įvesti, užsakymo dar nėra
-            Dnr(12, 4, "2026-11-04", 71.8, 0.12, 1.85, 7.2, 82.5, null, null),
-            // Rudžio pavyzdys: rezultatai dar neįvesti
-            new DnrPavyzdys { Id = 13, AugintinisId = 14, PaemimoData = D("2026-11-06"), SaugojimoTemperatura = -80 }
+            Dnr(1, 1, "2026-08-25", 152.4, 0.2, 1.86, 8.6, 94.5),
+            // Tinkamas pavyzdys, bet klientas užsakymo UZ-0002 dar nepatvirtino
+            Dnr(2, 2, "2026-10-14", 98.1, 0.15, 1.91, 8.1, 91),
+            Dnr(3, 5, "2026-06-02", 134, 0.18, 1.88, 8.9, 95.2),
+            Dnr(4, 6, "2026-10-05", 31.5, 0.12, 1.62, 5.9, 72.4),
+            Dnr(5, 7, "2026-11-01", 87.6, 0.1, 1.84, 7.6, 88.3),
+            Dnr(6, 11, "2026-11-02", 64.2, 0.08, 1.83, 7.4, 86.1),
+            Dnr(7, 8, "2026-09-10", 120.7, 0.2, 1.9, 8.4, 93.1),
+            Dnr(8, 9, "2026-09-23", 101.3, 0.16, 1.87, 8, 90.6),
+            Dnr(9, 10, "2026-02-18", 76.2, 0.25, 1.82, 7.3, 84),
+            Dnr(10, 12, "2026-10-01", 143.9, 0.22, 1.93, 8.8, 92.7),
+            Dnr(11, 13, "2026-10-08", 110.5, 0.17, 1.89, 8.2, 91.8),
+            // Pifo pavyzdys: užsakymo dar nėra
+            Dnr(12, 4, "2026-11-04", 71.8, 0.12, 1.85, 7.2, 82.5),
+            // Rudžio pavyzdys: DIN vertė ir gyvybingumas žemiau normų, todėl UZ-0012 patvirtinti negalima
+            Dnr(13, 14, "2026-11-06", 58.3, 0.1, 1.81, 6.4, 76.9)
         };
         db.DnrPavyzdziai.AddRange(dnr);
 
@@ -119,7 +117,7 @@ public static class DemonstraciniaiDuomenys
                 db.InkubatoriuMatavimai.Add(new InkubatoriausMatavimas
                 {
                     InkubatoriusId = ink.Id,
-                    MatavimoData = new DateTime(2026, 11, 2 + i, 8, 0, 0),
+                    MatavimoData = new DateOnly(2026, 11, 2 + i),
                     Temperatura = Math.Round(ink.TikslineTemperatura + nuokrypiai[i] * (ink.Id % 2 == 1 ? 1 : -1), 1),
                     Dregme = dregmes[(i + ink.Id) % dregmes.Length]
                 });
@@ -151,12 +149,12 @@ public static class DemonstraciniaiDuomenys
         {
             var augintinis = db.Augintiniai.Local.First(a => a.Id == u.AugintinisId);
             var klientas = klientai.First(k => k.Id == augintinis.KlientasId);
-            var pavyzdys = dnr.FirstOrDefault(x => x.AugintinisId == augintinis.Id);
+            var pavyzdys = dnr.First(x => x.AugintinisId == augintinis.Id);
             db.Pranesimai.Add(new Pranesimas
             {
                 UzsakymasId = u.Id,
                 Tekstas = LaiskoSablonas.UzsakymoPatvirtinimas(u, augintinis, klientas, pavyzdys).Tekstas,
-                SiuntimoData = u.PatvirtinimoData!.Value.ToDateTime(new TimeOnly(9, 15)),
+                SiuntimoData = u.PatvirtinimoData!.Value,
                 Busena = true
             });
         }
@@ -167,7 +165,7 @@ public static class DemonstraciniaiDuomenys
     {
         Id = id, Vardas = vardas, Pavarde = pavarde, ElPastas = elPastas, TelefonoNumeris = telefonas, AsmensKodas = asmensKodas,
         IstorijosBusena = patikrinta is null ? IstorijosBusenos.Nepatikrintas : IstorijosBusenos.Patikrintas,
-        PatikrinimoData = patikrinta is null ? null : Dl(patikrinta)
+        PatikrinimoData = patikrinta is null ? null : D(patikrinta)
     };
 
     private static Augintinis Augintinis(int id, int klientas, string vardas, string veisle, int amzius, GyvunoTipas tipas, string lytis, double svoris, string mikroschema) => new()
@@ -176,25 +174,25 @@ public static class DemonstraciniaiDuomenys
         Lytis = lytis, Svoris = svoris, MikroschemosNumeris = mikroschema
     };
 
-    private static Dokumentas Dokumentas(int id, int augintinis, string failas, string tipas, string ikelta, string galioja) => new()
+    private static Dokumentas Dokumentas(int id, int augintinis, string pavadinimas, string failas, string tipas, string ikelta, string galioja) => new()
     {
-        Id = id, AugintinisId = augintinis, FailoPavadinimas = failas, DokumentoTipas = tipas,
+        Id = id, AugintinisId = augintinis, Pavadinimas = pavadinimas, FailoPavadinimas = failas, DokumentoTipas = tipas,
         IkelimoData = D(ikelta), GaliojimoData = D(galioja),
         FailoFormatas = FailuFormatai.PagalPletini[Path.GetExtension(failas)]
     };
 
-    private static Uzsakymas Uzsakymas(int id, int augintinis, decimal kaina, string sukurta, string? patvirtinta) => new()
+    private static Uzsakymas Uzsakymas(int id, int augintinis, double kaina, string sukurta, string? patvirtinta) => new()
     {
         Id = id, AugintinisId = augintinis, Kaina = kaina, SukurimoData = D(sukurta),
         Busena = patvirtinta is not null, PatvirtinimoData = patvirtinta is null ? null : D(patvirtinta)
     };
 
     private static DnrPavyzdys Dnr(int id, int augintinis, string paimta, double koncentracija, double turis, double tarsa,
-        double din, double gyvybingumas, string? tinkamumas, string? nustatyta) => new()
+        double din, double gyvybingumas) => new()
     {
         Id = id, AugintinisId = augintinis, PaemimoData = D(paimta), SaugojimoTemperatura = -80,
         DnrKoncentracija = koncentracija, TirpaloTuris = turis, BaltymuTarsa = tarsa, DinVerte = din,
-        LasteliuGyvybingumas = gyvybingumas, Tinkamumas = tinkamumas, TinkamumoData = nustatyta is null ? null : D(nustatyta)
+        LasteliuGyvybingumas = gyvybingumas
     };
 
     private static Inkubatorius Inkubatorius(int id, string modelis, string numeris, double temperatura, double talpa, double co2, bool uzimtas, double ph, double o2) => new()

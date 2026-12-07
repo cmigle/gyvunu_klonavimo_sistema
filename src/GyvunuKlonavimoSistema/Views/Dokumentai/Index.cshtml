@@ -37,7 +37,7 @@
                 @foreach (var d in Model.Dokumentai)
                 {
                     <tr>
-                        <td><a class="pagrindinis" asp-action="Perziura" asp-route-id="@d.Id">@d.FailoPavadinimas</a></td>
+                        <td><a class="pagrindinis" asp-action="Perziura" asp-route-id="@d.Id">@d.Pavadinimas</a><small>@d.FailoPavadinimas</small></td>
                         <td>@d.DokumentoTipas</td>
                         <td>@Formatai.Data(d.IkelimoData)</td>
                         <td>@d.FailoFormatas</td>
@@ -48,7 +48,7 @@
                             {
                                 <text> | </text><a asp-action="Redaguoti" asp-route-id="@d.Id">Redaguoti</a><text> | </text>
                                 <form method="post" asp-action="Istrinti" asp-route-id="@d.Id" style="display: inline"
-                                      data-patvirtinimas="Ar tikrai norite ištrinti dokumentą „@d.FailoPavadinimas“? Šio veiksmo atšaukti negalima."
+                                      data-patvirtinimas="Ar tikrai norite ištrinti dokumentą „@d.Pavadinimas“? Šio veiksmo atšaukti negalima."
                                       data-atsaukta="Dokumentas nebuvo ištrintas.">
                                     <button type="submit" class="nuoroda pavojinga">Ištrinti</button>
                                 </form>

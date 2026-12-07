@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace GyvunuKlonavimoSistema.Data;
 
-// Esybės susiejamos su database/schema.sql lentelėmis: klasė KlientasId -> stulpelis klientas_id
+// Esybės susiejamos su database/schema.sql lentelėmis: savybė KlientasId -> stulpelis klientas_id
 public class KlonavimoDbContext(DbContextOptions<KlonavimoDbContext> options) : DbContext(options)
 {
     public DbSet<Klientas> Klientai => Set<Klientas>();
@@ -28,7 +28,12 @@ public class KlonavimoDbContext(DbContextOptions<KlonavimoDbContext> options) : 
 
     protected override void OnModelCreating(ModelBuilder b)
     {
-        b.Entity<Augintinis>().Property(a => a.Tipas).HasConversion<string>();
+        // GyvunoTipas saugomas kaip lentelės gyvuno_tipai id
+        b.Entity<Augintinis>().Property(a => a.Tipas).HasConversion<int>();
+
+        // Paveldėjimas (TPC): darbuotojai ir laboratorijos_specialistai – atskiros lentelės su visais laukais,
+        // todėl identifikatorių sistema skiria pati (bendrai abiem lentelėms)
+        b.Entity<Darbuotojas>().UseTpcMappingStrategy().Property(d => d.Id).ValueGeneratedNever();
 
         // Ryšiai 1 : 0..1
         b.Entity<Augintinis>().HasOne(a => a.Uzsakymas).WithOne(u => u.Augintinis)
@@ -49,15 +54,27 @@ public class KlonavimoDbContext(DbContextOptions<KlonavimoDbContext> options) : 
 
         foreach (var esybe in b.Model.GetEntityTypes())
         {
-            esybe.SetTableName(SnakeCase(esybe.ClrType.Name));
-            foreach (var savybe in esybe.GetDeclaredProperties())
+            esybe.SetTableName(Lenteles[esybe.ClrType]);
+            foreach (var savybe in esybe.GetProperties())
                 savybe.SetColumnName(SnakeCase(savybe.Name));
         }
-
-        // Paveldėjimas (TPT): specialisto lentelės pirminis raktas vadinasi darbuotojas_id
-        b.Entity<LaboratorijosSpecialistas>().ToTable("laboratorijos_specialistas",
-            t => t.Property(s => s.Id).HasColumnName("darbuotojas_id"));
     }
+
+    // Lentelių pavadinimai kaip duomenų bazės schemoje (4.2 pav.) – daugiskaita
+    private static readonly Dictionary<Type, string> Lenteles = new()
+    {
+        [typeof(Klientas)] = "klientai",
+        [typeof(Augintinis)] = "augintiniai",
+        [typeof(Dokumentas)] = "dokumentai",
+        [typeof(Uzsakymas)] = "uzsakymai",
+        [typeof(Pranesimas)] = "pranesimai",
+        [typeof(DnrPavyzdys)] = "dnr_pavyzdziai",
+        [typeof(Klonavimas)] = "klonavimai",
+        [typeof(Inkubatorius)] = "inkubatoriai",
+        [typeof(InkubatoriausMatavimas)] = "inkubatoriaus_matavimai",
+        [typeof(Darbuotojas)] = "darbuotojai",
+        [typeof(LaboratorijosSpecialistas)] = "laboratorijos_specialistai"
+    };
 
     // „DnrPavyzdysId“ -> „dnr_pavyzdys_id“, „Co2Procentas“ -> „co2_procentas“
     private static string SnakeCase(string pavadinimas)

@@ -4,7 +4,7 @@ namespace GyvunuKlonavimoSistema.Models;
 public class InkubatoriausMatavimas
 {
     public int Id { get; set; }
-    public DateTime MatavimoData { get; set; }
+    public DateOnly MatavimoData { get; set; }
     public double Temperatura { get; set; }
     public double Dregme { get; set; }
 
