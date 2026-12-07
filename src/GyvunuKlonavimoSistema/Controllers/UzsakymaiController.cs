@@ -176,6 +176,7 @@ public class UzsakymaiController(KlonavimoDbContext db, UzsakymoPatvirtinimas pa
             _ => Kliutis.IstorijaNepatikrinta
         };
         if (forma.Kliutis is not null) return forma;
+        forma.IstorijosPatikrinimoData = klientas!.PatikrinimoData;
         forma.Augintiniai = await db.Augintiniai
             .Where(a => a.KlientasId == NaudotojoId && a.Uzsakymas == null)
             .OrderBy(a => a.Id).ToListAsync();
