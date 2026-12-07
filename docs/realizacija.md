@@ -1,6 +1,6 @@
 # 4.3. Sistemos realizacija
 
-Realizuotos sistemos langai su demonstraciniais duomenimis. Langų pavadinimai sutampa su navigavimo plano «boundary» klasėmis, o spalvotas kvadratėlis lango antraštėje rodo posistemę pagal komandos spalvinę legendą. Ekrano kopijos padarytos ką tik sukurtoje demonstracinėje duomenų bazėje (`dotnet run -- --atkurti-duomenis`).
+Realizuotos sistemos langai su demonstraciniais duomenimis, išdėstyti ataskaitos tvarka (4.3–4.55 pav.). Langų pavadinimai sutampa su navigavimo plano «boundary» klasėmis, o spalvotas kvadratėlis lango antraštėje rodo posistemę pagal komandos spalvinę legendą. Ekrano kopijos padarytos ką tik sukurtoje demonstracinėje duomenų bazėje (`dotnet run -- --atkurti-duomenis`).
 
 ## Bendri langai
 
@@ -8,13 +8,17 @@ Realizuotos sistemos langai su demonstraciniais duomenimis. Langų pavadinimai s
 
 ![Pradžios langas](ekrano-kopijos/pradzios-langas.png)
 
+**Registracijos langas** – naujas klientas užsiregistruoja; jo teistumo istorija dar nepatikrinta.
+
+![Registracijos langas](ekrano-kopijos/registracijos-langas.png)
+
 **Prisijungimo langas** – prisijungia ir klientai, ir darbuotojai. Neteisingi duomenys pažymimi formoje.
 
 ![Prisijungimo langas](ekrano-kopijos/prisijungimo-langas.png)
 
 ![Prisijungimo langas su klaida](ekrano-kopijos/prisijungimo-langas-klaida.png)
 
-**Pagrindinis langas** – kiekvienai rolei rodomi jos rodikliai, veiksmai ir svarbiausi įrašai.
+**Pagrindinis langas** – kiekvienai rolei rodomi jos rodikliai, veiksmai ir svarbiausi įrašai. Specialistui rodoma, kiek DNR pavyzdžių tinkami klonuoti ir kiek laukia inkubatoriaus.
 
 ![Pagrindinis langas – klientas](ekrano-kopijos/pagrindinis-langas-klientas.png)
 
@@ -28,23 +32,19 @@ Realizuotos sistemos langai su demonstraciniais duomenimis. Langų pavadinimai s
 
 ## Kliento ir augintinio valdymas
 
-**Registracijos langas**
-
-![Registracijos langas](ekrano-kopijos/registracijos-langas.png)
-
 **Kliento profilio langas** ir **Kliento profilio redagavimo langas** – pakeitus vardą, pavardę ar asmens kodą, teistumo istoriją reikia patikrinti iš naujo.
 
 ![Kliento profilio langas](ekrano-kopijos/kliento-profilio-langas.png)
 
 ![Kliento profilio redagavimo langas](ekrano-kopijos/kliento-profilio-redagavimo-langas.png)
 
-**Kliento istorijos patikrinimo langas** ir **Patikrinimo rezultato langas** – užklausa siunčiama per CourtListener API sąsają. Radus įrašų klientas pažymimas netinkamu, neradus – patikrintu; jei patikrinimas pradėtas kuriant užsakymą, siūloma jį tęsti.
+**Kliento istorijos patikrinimo langas** ir **Patikrinimo rezultato langas** – užklausa siunčiama per CourtListener API sąsają. Neradus įrašų klientas pažymimas patikrintu, radus – netinkamu; jei patikrinimas pradėtas kuriant užsakymą, siūloma jį tęsti.
 
 ![Kliento istorijos patikrinimo langas](ekrano-kopijos/kliento-istorijos-patikrinimo-langas.png)
 
-![Patikrinimo rezultato langas – rasta įrašų](ekrano-kopijos/patikrinimo-rezultato-langas-rasta-irasu.png)
-
 ![Patikrinimo rezultato langas – įrašų nerasta](ekrano-kopijos/patikrinimo-rezultato-langas-irasu-nerasta.png)
+
+![Patikrinimo rezultato langas – rasta įrašų](ekrano-kopijos/patikrinimo-rezultato-langas-rasta-irasu.png)
 
 **Augintinių sąrašo langas**, **Augintinio kūrimo**, **peržiūros** ir **redagavimo langai**
 
@@ -62,7 +62,7 @@ Realizuotos sistemos langai su demonstraciniais duomenimis. Langų pavadinimai s
 
 ![Dokumentų sąrašo langas be dokumentų](ekrano-kopijos/dokumentu-saraso-langas-tuscias.png)
 
-**Dokumento įkėlimo**, **peržiūros** ir **redagavimo langai** – leidžiami PDF, JPG ir PNG failai iki 10 MB.
+**Dokumento įkėlimo**, **peržiūros** ir **redagavimo langai** – dokumentas turi kliento nurodytą pavadinimą ir įkelto failo pavadinimą; leidžiami PDF, JPG ir PNG failai iki 10 MB.
 
 ![Dokumento įkėlimo langas](ekrano-kopijos/dokumento-ikelimo-langas.png)
 
@@ -72,33 +72,41 @@ Realizuotos sistemos langai su demonstraciniais duomenimis. Langų pavadinimai s
 
 ## Užsakymo valdymas
 
-**Užsakymų sąrašo langas** – klientas mato savo užsakymus, laboratorijos specialistas – visus.
+**Užsakymų sąrašo langas (klientas)** – klientas mato savo užsakymus ir nepatvirtintą užsakymą gali patvirtinti mygtuku „Patvirtinti“.
 
 ![Užsakymų sąrašo langas – klientas](ekrano-kopijos/uzsakymu-saraso-langas-klientas.png)
 
-![Užsakymų sąrašo langas – specialistas](ekrano-kopijos/uzsakymu-saraso-langas-specialistas.png)
+**Užsakymo kūrimo langas** – klientas, kurio istorija nepatikrinta, nukreipiamas į istorijos patikrinimą («include»); prieš pateikiant rodoma užpildytos formos peržiūra.
 
-**Užsakymo kūrimo langas** – rodoma užpildytos formos peržiūra; klientas, kurio istorija nepatikrinta, nukreipiamas į istorijos patikrinimą («include»).
+![Užsakymo kūrimo langas – istorija nepatikrinta](ekrano-kopijos/uzsakymo-kurimo-langas-istorija-nepatikrinta.png)
 
 ![Užsakymo kūrimo langas](ekrano-kopijos/uzsakymo-kurimo-langas.png)
 
 ![Užsakymo kūrimo langas – formos peržiūra](ekrano-kopijos/uzsakymo-kurimo-langas-perziura.png)
 
-![Užsakymo kūrimo langas – istorija nepatikrinta](ekrano-kopijos/uzsakymo-kurimo-langas-istorija-nepatikrinta.png)
-
-**Užsakymo peržiūros langas** – patvirtintam užsakymui rodomas klientui išsiųstas laiškas. Užsakymas UZ-0002 patvirtintas automatiškai, kai specialistas nustatė, kad DNR-0002 tinkamas klonuoti.
+**Užsakymo peržiūros langas**
 
 ![Užsakymo peržiūros langas](ekrano-kopijos/uzsakymo-perziuros-langas.png)
 
-![Automatiškai patvirtintas užsakymas](ekrano-kopijos/uzsakymo-perziuros-langas-patvirtintas-automatiskai.png)
-
-**Užsakymo redagavimo langas** – redaguoti galima tik nepatvirtintą užsakymą.
+**Užsakymo redagavimo langas** – redaguoti galima tik nepatvirtintą užsakymą; prieš išsaugant rodoma pakeitimų peržiūra (2.13 pav.).
 
 ![Užsakymo redagavimo langas](ekrano-kopijos/uzsakymo-redagavimo-langas.png)
 
+![Užsakymo redagavimo langas – formos peržiūra](ekrano-kopijos/uzsakymo-redagavimo-langas-perziura.png)
+
+**Užsakymo patvirtinimas** (2.15 pav.) – klientas sąraše spaudžia „Patvirtinti“. Sistema patikrina, ar augintinio DNR pavyzdys tinkamas klonuoti. Jei ne, užsakymo patvirtinti negalima. Jei taip, užsakymas patvirtinamas, sukuriamas pranešimas ir klientui išsiunčiamas el. laiškas, kuris rodomas užsakymo peržiūros lange.
+
+![Užsakymo patvirtinti negalima](ekrano-kopijos/uzsakymu-saraso-langas-patvirtinti-negalima.png)
+
+![Klientas patvirtino užsakymą](ekrano-kopijos/uzsakymo-perziuros-langas-patvirtinus.png)
+
+**Užsakymų sąrašo langas (laboratorijos specialistas)** – specialistas mato visų klientų užsakymus.
+
+![Užsakymų sąrašo langas – specialistas](ekrano-kopijos/uzsakymu-saraso-langas-specialistas.png)
+
 ## DNR pavyzdžio valdymas
 
-**DNR pavyzdžių puslapis**, **Naujo DNR pavyzdžio įvedimo langas**, **DNR pavyzdžio peržiūros langas** ir **redagavimo forma** (joje įvedami analizės rezultatai)
+**DNR pavyzdžių puslapis**, **Naujo DNR pavyzdžio įvedimo langas**, **DNR pavyzdžio peržiūros langas** ir **redagavimo forma** – analizės rezultatai įvedami kartu su pavyzdžiu ir yra privalomi. Tinkamumas nesaugomas: sąraše jis kiekvieną kartą apskaičiuojamas pagal rezultatus.
 
 ![DNR pavyzdžių puslapis](ekrano-kopijos/dnr-pavyzdziu-puslapis.png)
 
@@ -108,7 +116,7 @@ Realizuotos sistemos langai su demonstraciniais duomenimis. Langų pavadinimai s
 
 ![DNR pavyzdžio redagavimo forma](ekrano-kopijos/dnr-pavyzdzio-redagavimo-forma.png)
 
-**DNR pavyzdžio ataskaitos langas** – tinkamam pavyzdžiui pateikiamas sertifikatas, netinkamam – atmetimo ataskaita su neatitinkančiais parametrais.
+**DNR pavyzdžio ataskaitos langas** – peržiūros lange paspaudus „Nustatyti tinkamumą“, tinkamam pavyzdžiui pateikiamas sertifikatas, netinkamam – atmetimo ataskaita su neatitinkančiais parametrais.
 
 ![Ataskaita – tinkamas klonuoti](ekrano-kopijos/dnr-pavyzdzio-ataskaitos-langas-tinkamas.png)
 
@@ -134,7 +142,7 @@ Realizuotos sistemos langai su demonstraciniais duomenimis. Langų pavadinimai s
 
 ## Darbuotojų valdymas
 
-**Darbuotojų sąrašo langas**, **Darbuotojo sukūrimo langas** (neteisingai užpildyti laukai pažymimi), **peržiūros** ir **redagavimo langai**
+**Darbuotojų sąrašo langas**, **Darbuotojo sukūrimo langas** (neteisingai užpildyti laukai pažymimi), **peržiūros** ir **redagavimo langai**. Slaptažodis nustatomas tik kuriant darbuotoją, redaguojant jo keisti negalima.
 
 ![Darbuotojų sąrašo langas](ekrano-kopijos/darbuotoju-saraso-langas.png)
 
