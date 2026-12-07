@@ -9,6 +9,15 @@
     const string tikrinti = "/istorijospatikrinimas?grizti=uzsakymas";
 }
 
+@if (Model.Kliutis is null or Kliutis.NeraAugintiniu)
+{
+    @* PA „Sukurti užsakymą“ «include» „Patikrinti kliento istoriją“: istorija patikrinta, įrašų nerasta *@
+    <div class="pranesimas">
+        <strong>Kliento istorija patikrinta.</strong>
+        Teistumo istorija per CourtListener API patikrinta @Formatai.Data(Model.IstorijosPatikrinimoData), įrašų nerasta, todėl galite kurti užsakymą.
+    </div>
+}
+
 @if (Model.Kliutis == Kliutis.KlientasNetinkamas)
 {
     <div class="kortele prieiga">

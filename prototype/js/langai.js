@@ -557,6 +557,12 @@ PUSLAPIAI["uzsakymas-kurti.html"] = () => {
         <p>Prieš kuriant užsakymą sistema turi patikrinti jūsų teistumo istoriją per CourtListener API.</p>
         <div class="mygtukai"><a class="mygtukas" href="${tikrinti}">Patikrinti istoriją</a><a class="mygtukas antrinis" href="uzsakymai.html">Atšaukti</a></div>`);
 
+    // Istorija patikrinta, įrašų nerasta: tik tada leidžiama kurti užsakymą
+    const patikrinta = $("#istorija-patikrinta");
+    patikrinta.hidden = false;
+    patikrinta.innerHTML = `<strong>Kliento istorija patikrinta.</strong>
+        Teistumo istorija per CourtListener API patikrinta ${esc((k.patikrinimo_data || "–").slice(0, 10))}, įrašų nerasta, todėl galite kurti užsakymą.`;
+
     // Gaunamas kliento augintinių sąrašas (augintinis turi ne daugiau kaip vieną užsakymą)
     const laisvi = klientoAugintiniai(k.id).filter(a => !augintinioUzsakymas(a.id));
     if (!laisvi.length) return sustabdyti(`<h2>Nėra augintinių be užsakymo</h2>

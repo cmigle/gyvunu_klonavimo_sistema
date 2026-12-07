@@ -14,6 +14,7 @@ public class UzsakymoForma
     // Užpildo valdiklis
     [BindNever, ValidateNever] public List<Augintinis> Augintiniai { get; set; } = [];
     [BindNever, ValidateNever] public Kliutis? Kliutis { get; set; }
+    [BindNever, ValidateNever] public DateOnly? IstorijosPatikrinimoData { get; set; }
     [BindNever, ValidateNever] public Augintinis? Perziura { get; set; }
     [BindNever, ValidateNever] public Uzsakymas? Uzsakymas { get; set; }
 }
