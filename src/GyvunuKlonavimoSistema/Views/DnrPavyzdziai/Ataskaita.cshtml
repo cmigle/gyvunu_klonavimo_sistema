@@ -9,6 +9,16 @@
     var tinka = analize.Tinkamas;
 }
 
+@* 2.20 pav.: tinkamam pavyzdžiui – sertifikatas, netinkamam – klaidos pranešimas ir detali atmetimo ataskaita *@
+@if (tinka)
+{
+    <div class="pranesimas sekme" role="status">Analizė atlikta: pavyzdys @x.Kodas tinkamas klonuoti. Sugeneruotas sėkmingos analizės sertifikatas.</div>
+}
+else
+{
+    <div class="pranesimas klaida" role="alert">Analizė atlikta: pavyzdys @x.Kodas netinkamas klonuoti, neatitikimų: @analize.Neatitikimai.Count. Pateikta detali atmetimo ataskaita.</div>
+}
+
 <div class="kortele">
     <div class="korteles-virsus"><h2>Pavyzdys @x.Kodas</h2>@Html.Zyma(analize.Statusas)</div>
     <dl class="duomenys">
