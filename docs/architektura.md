@@ -71,7 +71,7 @@ classDiagram
     }
     class AtsijungimoLangas["Atsijungimo langas"] {
         <<boundary>>
-        Klientas/Atsijungimas
+        Prisijungimas/Atsijungimas
     }
     class PagrindinisController {
         <<control>>
@@ -80,12 +80,12 @@ classDiagram
     class PrisijungimasController["PrisijungimasController (Prisijungimo valdiklis)"] {
         <<control>>
         +Index(PrisijungimoForma)
+        +Atsijungimas()
         +Draudziama()
     }
     class KlientasController["KlientasController (Kliento valdiklis)"] {
         <<control>>
         +Registracija(RegistracijosForma)
-        +Atsijungimas()
     }
     class Klientas { <<entity>> }
     class Darbuotojas { <<entity>> }
@@ -94,7 +94,7 @@ classDiagram
     PradziosLangas --> PagrindinisController
     PrisijungimoLangas --> PrisijungimasController
     RegistracijosLangas --> KlientasController
-    AtsijungimoLangas --> KlientasController
+    AtsijungimoLangas --> PrisijungimasController
     PrisijungimasController --> Klientas
     PrisijungimasController --> Darbuotojas
     KlientasController --> Klientas
