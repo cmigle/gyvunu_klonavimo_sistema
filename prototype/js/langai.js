@@ -19,7 +19,7 @@ const pasiekiamiUzsakymai = () => esuKlientas() ? klientoUzsakymai(naudotojas().
 
 // Trumpa santrauka virš sąrašo: „Augintiniai: 3 | Dokumentai: 4“
 function rodikliai(vieta, sarasas) {
-    vieta.innerHTML = sarasas.map(([reiksme, pavadinimas]) => `${esc(pavadinimas)}: <b>${esc(reiksme)}</b>`).join(" &nbsp;|&nbsp; ");
+    vieta.innerHTML = sarasas.map(([reiksme, pavadinimas]) => `<span>${esc(pavadinimas)}<b>${esc(reiksme)}</b></span>`).join("");
 }
 
 // Lentelės eilutės; tuščiam sąrašui – pranešimas per visą plotį

@@ -1,12 +1,8 @@
 @model IEnumerable<Rodiklis>
 
 <p class="santrauka">
-    @foreach (var (r, i) in Model.Select((r, i) => (r, i)))
+    @foreach (var r in Model)
     {
-        if (i > 0)
-        {
-            <text>&nbsp;|&nbsp; </text>
-        }
-        @r.Pavadinimas<text>: </text><b>@r.Reiksme</b>
+        <span>@r.Pavadinimas<b>@r.Reiksme</b></span>
     }
 </p>
